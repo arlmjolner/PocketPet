@@ -1,0 +1,42 @@
+name: PocketPet iPhone test build
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install --project-directory=ios
+      - name: Compile and package
+        run: |
+          xcodebuild \
+            -workspace ios/PocketPet.xcworkspace \
+            -scheme PocketPet \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/pocketpet-build" \
+            CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -R "$RUNNER_TEMP/pocketpet-build/Build/Products/Release-iphoneos/PocketPet.app" Payload/
+          test -f Payload/PocketPet.app/main.jsbundle
+          ditto -c -k --keepParent Payload PocketPet.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketPet-unsigned
+          path: PocketPet.ipa
+          retention-days: 7
+          if-no-files-found: error
