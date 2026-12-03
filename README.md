@@ -5,8 +5,8 @@ PocketPet helps turn a note into a next action, prepare for upcoming commitments
 ## What changed
 
 - Captured text produces up to three structured action drafts with verbatim source excerpts. An allowlist accepts only task and calendar proposals. Calendar drafts require both exact timestamps in the cited excerpt, with seconds and explicit offsets. Other timing becomes a task draft. The quoted text and dates are checked mechanically. The user still reviews whether the proposed action follows from the source.
-- SQLite keeps tasks and goals across launches. The starter task table is retained. Users can create, complete, and reopen goals and tasks. A goal can prefill a question about its next step.
-- The upcoming view requests calendar access on demand and shows up to 20 commitments overlapping the next seven days. The preparation button copies only the event title into a visible question. Calendar writes go to the writable iOS default calendar displayed during review and require **Confirm and add event**. The app never gives the model a calendar write tool.
+- SQLite keeps tasks and goals across launches. The starter task table is retained. Users can create, complete, and reopen goals and tasks. A goal can prefill a next-step question. You can link the next saved task or answer to a goal, and each goal shows linked task progress.
+- The upcoming view requests calendar access on demand, refreshes on launch and foreground when permission is already granted, and shows up to 20 commitments overlapping the next seven days. The preparation button copies only the event title into a visible question. Calendar writes go to the writable iOS default calendar displayed during review and require **Confirm and add event**. The app never gives the model a calendar write tool.
 - The optional Hatch Pet sprite reflects work, review, confirmation, and idle states. Reduced Motion displays a static frame.
 
 ## Windows and iPhone 16e
@@ -36,9 +36,9 @@ The Expo export check generates a JavaScript bundle. Native compilation and sign
 ### iPhone acceptance checklist
 
 1. Install the signed development build. Verify the model readiness message with Apple Intelligence enabled and disabled. A development client usually needs Metro to load the bundle. Test fully offline startup and inference using a signed build with an embedded bundle.
-2. Upgrade a starter installation with the same bundle identifier. Verify an existing task survives, then create and complete a goal, force-quit, relaunch, and reopen it.
-3. Paste a note with one action and confirm that the proposal contains its source excerpt. Try informational text and text that tells the model to write to the calendar. Reject any misleading suggestion.
-4. Deny calendar access, check the message, then grant full access and load the weekly view. Include timed, all-day and recurring events. Verify only the selected title appears in the preparation question.
+2. Upgrade a starter installation with the same bundle identifier. Verify an existing task survives, then create and complete a goal, link a next action, force-quit, relaunch, and verify the link and progress before reopening the goal.
+3. Paste a note with one action and confirm that the proposal contains its source excerpt. Try informational text and text that tells the model to write to the calendar. Reject any misleading suggestion. Try “Email Sam the agenda tomorrow”. If the model provides no usable draft, the app should prepare that direct task without inventing a time.
+4. Deny calendar access, check the message, then grant full access and load the weekly view. Close and reopen the app without requesting permission again. Include timed, all-day and recurring events. Verify only the selected title appears in the preparation question.
 5. Paste a future meeting with explicit ISO 8601 start and end such as `2027-01-19T13:00:00+01:00` and `2027-01-19T14:00:00+01:00`. Confirm the correct calendar and local times. Cancel and check that Calendar is unchanged, then confirm and verify exactly one event. Try a missing offset, a read-only calendar, a permission change during review, and a rapid double tap.
 6. Import approved art and check each mapped state and Reduce Motion on the device.
 
@@ -64,8 +64,8 @@ The importer uses the upstream structural validator, converts the reviewed atlas
 
 ## Limits and privacy
 
-- This preview runs in the foreground with manual input and calendar loading. It has no share extension, widget, background monitoring, notifications, or proactive OS scheduling.
-- Capture is limited to 4,000 characters and each inference is a fresh session. The model can misunderstand or refuse input. Calendar scheduling currently accepts verbatim offset timestamps only, and the calendar display uses the device time zone. Drafts are transient. Goals track completion, without milestones, reminders, or automatic task linkage. Calendar writes support a single event and do not support editing, deletion, attendees, or recurrence. Rapid repeats are serialized in the UI. Recreating the same event in a later session can create a duplicate.
+- This preview runs in the foreground with manual input and opt-in calendar loading. It has no share extension, widget, background monitoring, notifications, or proactive OS scheduling.
+- Capture is limited to 4,000 characters and each inference is a fresh session. The model can misunderstand or refuse input. Calendar scheduling currently accepts verbatim offset timestamps only, and the calendar display uses the device time zone. Drafts are transient. Goals track completion, with optional linked tasks, without milestones or reminders. Calendar writes support a single event and do not support editing, deletion, attendees, or recurrence. Rapid repeats are serialized in the UI. Recreating the same event in a later session can create a duplicate.
 - The app stores confirmed tasks and goals in SQLite using normal platform storage. There is no app-level database encryption, backup exclusion, or sync service. Calendar events may sync through the selected iOS calendar account. SDK 54 Expo Calendar checks both Calendar and Reminders usage descriptions at module startup. The app supplies those keys and only requests Calendar permission. The app does not attach source excerpts to events.
 - Android inference is a future provider implementation using Gemini Nano via supported AICore/ML Kit APIs. Android calendar and Android device behavior have not been tested.
 

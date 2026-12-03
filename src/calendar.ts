@@ -1,10 +1,18 @@
 import * as Calendar from 'expo-calendar';
 import { Platform } from 'react-native';
 
-export async function upcoming() {
-  if (Platform.OS !== 'ios') throw new Error('Calendar is available on iOS.');
-  const permission = await Calendar.requestCalendarPermissionsAsync();
-  if (!permission.granted) throw new Error('Allow full calendar access in Settings to see commitments.');
+export async function upcoming(requestAccess: boolean) {
+  if (Platform.OS !== 'ios') {
+    if (requestAccess) throw new Error('Calendar is available on iOS.');
+    return null;
+  }
+  const permission = requestAccess
+    ? await Calendar.requestCalendarPermissionsAsync()
+    : await Calendar.getCalendarPermissionsAsync();
+  if (!permission.granted) {
+    if (requestAccess) throw new Error('Allow full calendar access in Settings to see commitments.');
+    return null;
+  }
   const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
   const now = new Date();
   const end = new Date(now);

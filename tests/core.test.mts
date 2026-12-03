@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
 import { directTask, reviewProposals } from '../src/proposals.ts';
-import { initialize } from '../src/storage.ts';
+import { initialize, insertTask } from '../src/storage.ts';
 
 const start = '2027-01-19T13:00:00+01:00';
 const end = '2027-01-19T14:00:00+01:00';
@@ -48,4 +48,41 @@ test('an explicit one-line action can be retained as a task when the model yield
   assert.equal(directTask('Email Sam\nThen call Jordan'), null);
   assert.equal(directTask('Sam emailed the agenda.'), null);
   assert.equal(directTask('Call Sam?'), null);
+});
+
+test('goal-linked tasks persist and an invalid goal leaves no partial task', async () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = {
+    async execAsync(statement: string) { db.exec(statement); },
+    async getFirstAsync(statement: string, value: number) {
+      return db.prepare(statement).get(value) ?? null;
+    },
+    async runAsync(statement: string, ...params: (number | string)[]) {
+      const result = db.prepare(statement).run(...params);
+      return { lastInsertRowId: Number(result.lastInsertRowid) };
+    },
+  };
+  const driver = { ...sql, async withExclusiveTransactionAsync(operation: (tx: typeof sql) => Promise<void>) {
+    db.exec('BEGIN EXCLUSIVE');
+    try {
+      await operation(sql);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  } } as unknown as Parameters<typeof initialize>[0];
+  await initialize(driver);
+  db.exec("INSERT INTO goals(id, title) VALUES (10, 'Finish project')");
+  await insertTask(driver, 'Write draft', 10);
+  await insertTask(driver, 'Buy groceries', null);
+  await assert.rejects(insertTask(driver, 'Orphan task', 11), /selected goal/);
+  const tasks = db.prepare(`
+    SELECT tasks.body, goal_tasks.goal_id FROM tasks
+    LEFT JOIN goal_tasks ON tasks.id = goal_tasks.task_id ORDER BY tasks.id
+  `).all();
+  assert.deepEqual(tasks.map(task => [task.body, task.goal_id]), [
+    ['Write draft', 10], ['Buy groceries', null],
+  ]);
+  db.close();
 });
