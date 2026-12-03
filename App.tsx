@@ -1,0 +1,248 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Button, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
+import AI from './modules/pocket-ai';
+import { HatchCompanion } from './src/HatchCompanion';
+import { confirmEvent, destination, upcoming, type DeviceCalendar, type Event } from './src/calendar';
+import { reviewProposals, type Proposal } from './src/proposals';
+import { initialize, type Goal, type Task } from './src/storage';
+
+function Home() {
+  const db = useSQLiteContext();
+  const lock = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('Checking local AI…');
+  const [message, setMessage] = useState('');
+  const [capture, setCapture] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+  const [goal, setGoal] = useState('');
+  const [task, setTask] = useState('');
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [events, setEvents] = useState<Event[] | null>(null);
+  const [review, setReview] = useState<{
+    proposal: Extract<Proposal, { kind: 'calendar' }>;
+    calendar: DeviceCalendar;
+  } | null>(null);
+
+  async function loadLists() {
+    const [nextTasks, nextGoals] = await Promise.all([
+      db.getAllAsync<Task>('SELECT * FROM tasks ORDER BY done, id DESC'),
+      db.getAllAsync<Goal>('SELECT * FROM goals ORDER BY done, id DESC'),
+    ]);
+    setTasks(nextTasks);
+    setGoals(nextGoals);
+  }
+
+  async function checkAI() {
+    try {
+      setStatus(await AI?.availability() ?? 'Local AI requires the PocketPet iOS development build');
+    } catch (error) {
+      setStatus(String(error));
+    }
+  }
+
+  useEffect(() => {
+    void checkAI();
+    void loadLists().catch(error => setMessage(String(error)));
+    const listener = AppState.addEventListener('change', state => {
+      if (state === 'active') void checkAI();
+    });
+    return () => listener.remove();
+  }, [db]);
+
+  async function run(operation: () => Promise<void>) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setMessage('');
+    try {
+      await operation();
+    } catch (error) {
+      setMessage(String(error));
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+
+  function removeProposal(proposal: Proposal) {
+    setProposals(current => current.filter(item => item !== proposal));
+  }
+
+  async function addTask(body: string, proposal?: Proposal) {
+    await db.runAsync('INSERT INTO tasks(body) VALUES (?)', body.trim());
+    if (proposal) removeProposal(proposal);
+    else setTask('');
+    await loadLists();
+  }
+
+  function changeCapture(value: string) {
+    setCapture(value);
+    setProposals([]);
+    setReview(null);
+    setAnswer('');
+  }
+
+  function infer(extract: boolean) {
+    return run(async () => {
+      const source = capture.trim();
+      if (!AI || !source) return;
+      setReview(null);
+      setAnswer('');
+      setProposals([]);
+      if (extract) {
+        const next = reviewProposals(await AI.extract(source), source);
+        setProposals(next);
+        if (!next.length) setMessage('No actionable proposal found.');
+      } else {
+        setAnswer(await AI.respond(source));
+      }
+    });
+  }
+
+  return (
+    <SafeAreaView style={styles.root}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <Text accessibilityRole="header" style={styles.title}>PocketPet</Text>
+        <HatchCompanion state={busy ? "working" : review ? "confirm" : proposals.length ? "review" : "idle"} />
+        <Text>On-device AI: {status}</Text>
+        <Button title="Check AI availability" onPress={checkAI} disabled={busy} />
+        {busy && <Text accessibilityLiveRegion="polite">Working…</Text>}
+        {!!message && <Text accessibilityLiveRegion="polite" selectable>{message}</Text>}
+
+        <Text accessibilityRole="header" style={styles.heading}>Upcoming commitments</Text>
+        <Button title="Load the next seven days" disabled={busy}
+          onPress={() => run(async () => { setEvents(null); setEvents(await upcoming()); })} />
+        {events?.length === 0 && <Text>No upcoming commitments found.</Text>}
+        {events?.map(event => (
+          <View key={event.id + event.startDate} style={styles.card}>
+            <Text>{event.title || 'Untitled commitment'}</Text>
+            <Text>{event.allDay ? 'All day · ' + new Date(event.startDate).toLocaleDateString()
+              : new Date(event.startDate).toLocaleString()}</Text>
+            <Button title="Draft a preparation question" disabled={busy} onPress={() => {
+              changeCapture(
+                ('How should I prepare for this commitment? ' + (event.title || 'Untitled commitment')).slice(0, 4000)
+              );
+            }} />
+          </View>
+        ))}
+
+        <Text accessibilityRole="header" style={styles.heading}>Capture or ask</Text>
+        <TextInput accessibilityLabel="Capture or ask" value={capture} onChangeText={changeCapture}
+          editable={!busy} maxLength={4000} multiline style={[styles.input, styles.capture]}
+          placeholder="Paste a note or write a question" />
+        <View style={styles.row}>
+          <Button title="Find actions" onPress={() => infer(true)}
+            disabled={busy || status !== 'available' || !capture.trim()} />
+          <Button title="Ask PocketPet" onPress={() => infer(false)}
+            disabled={busy || status !== 'available' || !capture.trim()} />
+        </View>
+        {!!answer && <View style={styles.card}>
+          <Text selectable>{answer}</Text>
+          <Button title="Save answer as task" disabled={busy} onPress={() => run(async () => {
+            await db.runAsync('INSERT INTO tasks(body) VALUES (?)', answer.trim());
+            setAnswer('');
+            await loadLists();
+          })} />
+        </View>}
+        {proposals.map(proposal => (
+          <View key={proposal.title} style={styles.card}>
+            <Text style={styles.strong}>{proposal.title}</Text>
+            <Text selectable>Source: {proposal.evidence}</Text>
+            {proposal.kind === 'calendar' && <>
+              <Text>{new Date(proposal.start).toLocaleString()} to {new Date(proposal.end).toLocaleString()}</Text>
+              <Button title="Review calendar event" disabled={busy}
+                onPress={() => run(async () => setReview({ proposal, calendar: await destination() }))} />
+            </>}
+            {review?.proposal === proposal && (
+              <View style={styles.card}>
+                <Text>Write to {review.calendar.title}. Times above use this device’s time zone.</Text>
+                <Button title="Confirm and add event" disabled={busy} onPress={() => run(async () => {
+                  const { proposal: event, calendar } = review;
+                  await confirmEvent(calendar.id, event.title, event.start, event.end);
+                  setReview(null);
+                  removeProposal(proposal);
+                  setEvents(null);
+                  setMessage('Event added. Reload upcoming commitments to refresh the list.');
+                })} />
+                <Button title="Cancel review" disabled={busy} onPress={() => setReview(null)} />
+              </View>
+            )}
+            <Button title="Save as task" disabled={busy}
+              onPress={() => run(async () => {
+                if (review?.proposal === proposal) setReview(null);
+                await addTask(proposal.title, proposal);
+              })} />
+            <Button title="Dismiss" disabled={busy} onPress={() => {
+              if (review?.proposal === proposal) setReview(null);
+              removeProposal(proposal);
+            }} />
+          </View>
+        ))}
+
+        <Text accessibilityRole="header" style={styles.heading}>Goals</Text>
+        <TextInput accessibilityLabel="Goal title" value={goal} onChangeText={setGoal}
+          editable={!busy} maxLength={180} placeholder="What are you working toward?" style={styles.input} />
+        <Button title="Add goal" disabled={busy || !goal.trim()} onPress={() => run(async () => {
+          await db.runAsync('INSERT INTO goals(title) VALUES (?)', goal.trim());
+          setGoal('');
+          await loadLists();
+        })} />
+        {goals.map(item => (
+          <View key={item.id} style={styles.card}>
+            <Text>{item.done ? 'Completed · ' : ''}{item.title}</Text>
+            <Button title={item.done ? 'Reopen goal' : 'Complete goal'} disabled={busy}
+              onPress={() => run(async () => {
+                await db.runAsync('UPDATE goals SET done = ? WHERE id = ?', item.done ? 0 : 1, item.id);
+                await loadLists();
+              })} />
+            {!item.done && <Button title="Draft a next-step question" disabled={busy} onPress={() => {
+              changeCapture('Suggest one small next step for this goal: ' + item.title);
+            }} />}
+          </View>
+        ))}
+
+        <Text accessibilityRole="header" style={styles.heading}>Tasks</Text>
+        <TextInput accessibilityLabel="Task title" value={task} onChangeText={setTask}
+          editable={!busy} maxLength={180} placeholder="Add a next action" style={styles.input} />
+        <Button title="Add task" disabled={busy || !task.trim()} onPress={() => run(() => addTask(task))} />
+        {tasks.map(item => (
+          <View key={item.id} style={styles.card}>
+            <Text>{item.done ? 'Completed · ' : ''}{item.body}</Text>
+            <Button title={item.done ? 'Reopen task' : 'Complete task'} disabled={busy}
+              onPress={() => run(async () => {
+                await db.runAsync('UPDATE tasks SET done = ? WHERE id = ?', item.done ? 0 : 1, item.id);
+                await loadLists();
+              })} />
+          </View>
+        ))}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <SQLiteProvider databaseName="pocketpet.db" onInit={initialize}>
+        <Home />
+      </SQLiteProvider>
+    </SafeAreaProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#f5f0e5' },
+  content: { padding: 20, gap: 12 },
+  title: { fontSize: 32, fontWeight: '700', color: '#303a2d' },
+  heading: { fontSize: 22, fontWeight: '600', color: '#303a2d', marginTop: 12 },
+  strong: { fontWeight: '600' },
+  input: { backgroundColor: 'white', borderRadius: 12, padding: 14 },
+  capture: { minHeight: 100, textAlignVertical: 'top' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  card: { backgroundColor: 'white', padding: 14, borderRadius: 12, gap: 6 },
+});
+

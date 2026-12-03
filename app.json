@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "PocketPet",
+    "slug": "pocketpet",
+    "version": "0.1.0",
+    "ios": {
+      "bundleIdentifier": "com.pocketpet.prototype",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCalendarsFullAccessUsageDescription": "Show upcoming commitments and save the calendar events you approve.",
+        "NSCalendarsUsageDescription": "Show upcoming commitments and save the calendar events you approve.",
+        "NSRemindersUsageDescription": "PocketPet does not use Reminders.",
+        "NSRemindersFullAccessUsageDescription": "PocketPet does not use Reminders."
+      }
+    },
+    "plugins": [
+      "expo-sqlite"
+    ],
+    "android": {
+      "blockedPermissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
+    }
+  }
+}
