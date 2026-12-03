@@ -37,3 +37,12 @@ export function reviewProposals(output: unknown, source: string): Proposal[] {
   return results;
 }
 
+
+/** Preserve a plain one-line action when guided generation returns no grounded draft. */
+export function directTask(source: string): Proposal | null {
+  const title = source.trim();
+  if (title.length > 180 || !/^(?:email|call|text|send|draft|write|review|buy|pick up) [^\r\n?]+$/i.test(title)) {
+    return null;
+  }
+  return { kind: 'task', title, evidence: title };
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
-import { reviewProposals } from '../src/proposals.ts';
+import { directTask, reviewProposals } from '../src/proposals.ts';
 import { initialize } from '../src/storage.ts';
 
 const start = '2027-01-19T13:00:00+01:00';
@@ -39,4 +39,13 @@ test('schema initialization can be repeated and preserves starter tasks and goal
   assert.equal(db.prepare('SELECT done FROM tasks').get()?.done, 1);
   assert.equal(db.prepare('SELECT title FROM goals').get()?.title, 'A goal');
   db.close();
+});
+
+test('an explicit one-line action can be retained as a task when the model yields no draft', () => {
+  const note = 'Email Sam the agenda tomorrow';
+  assert.deepEqual(directTask(note), { kind: 'task', title: note, evidence: note });
+  assert.equal(directTask('When should I email Sam?'), null);
+  assert.equal(directTask('Email Sam\nThen call Jordan'), null);
+  assert.equal(directTask('Sam emailed the agenda.'), null);
+  assert.equal(directTask('Call Sam?'), null);
 });

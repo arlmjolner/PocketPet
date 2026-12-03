@@ -5,7 +5,7 @@ import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import AI from './modules/pocket-ai';
 import { HatchCompanion } from './src/HatchCompanion';
 import { confirmEvent, destination, upcoming, type DeviceCalendar, type Event } from './src/calendar';
-import { reviewProposals, type Proposal } from './src/proposals';
+import { directTask, reviewProposals, type Proposal } from './src/proposals';
 import { initialize, type Goal, type Task } from './src/storage';
 
 function Home() {
@@ -95,8 +95,13 @@ function Home() {
       setProposals([]);
       if (extract) {
         const next = reviewProposals(await AI.extract(source), source);
-        setProposals(next);
-        if (!next.length) setMessage('No actionable proposal found.');
+        if (next.length) {
+          setProposals(next);
+        } else {
+          const direct = directTask(source);
+          setProposals(direct ? [direct] : []);
+          setMessage(direct ? 'Prepared a task directly from your note.' : 'No actionable proposal found.');
+        }
       } else {
         setAnswer(await AI.respond(source));
       }
