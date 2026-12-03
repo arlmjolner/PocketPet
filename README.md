@@ -4,6 +4,8 @@ PocketPet helps turn a note into a next action, prepare for upcoming commitments
 
 ## What changed
 
+- Before your next timed meeting, choose one existing open task to link. PocketPet shows that task above the rest of Today and can draft an editable message with local AI, or open a manual template if inference is unavailable. Share opens the iOS share sheet. A rescheduled occurrence needs to be linked again to avoid automatically associating the wrong recurring meeting.
+
 - Captured text produces up to three structured action drafts with verbatim source excerpts. An allowlist accepts only task and calendar proposals. Calendar drafts require both exact timestamps in the cited excerpt, with seconds and explicit offsets. Other timing becomes a task draft. The quoted text and dates are checked mechanically. The user still reviews whether the proposed action follows from the source.
 - SQLite keeps tasks and goals across launches. The starter task table is retained. Users can create, complete, and reopen goals and tasks. A goal can prefill a next-step question. You can link the next saved task or answer to a goal, and each goal shows linked task progress.
 - The upcoming view requests calendar access on demand, refreshes on launch and foreground when permission is already granted, and shows up to 20 commitments overlapping the next seven days. The preparation button copies only the event title into a visible question. Calendar writes go to the writable iOS default calendar displayed during review and require **Confirm and add event**. The app never gives the model a calendar write tool.

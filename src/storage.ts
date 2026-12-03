@@ -13,6 +13,10 @@ export function initialize(db: SQLiteDatabase) {
       title TEXT NOT NULL,
       done INTEGER NOT NULL DEFAULT 0
     );
+    CREATE TABLE IF NOT EXISTS meeting_tasks (
+      meeting_key TEXT PRIMARY KEY NOT NULL,
+      task_id INTEGER NOT NULL REFERENCES tasks(id)
+    );
     CREATE TABLE IF NOT EXISTS goal_tasks (
       task_id INTEGER PRIMARY KEY,
       goal_id INTEGER NOT NULL,

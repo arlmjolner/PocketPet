@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
+import { meetingKey, messagePrompt, messageTemplate, nextMeeting } from '../src/meeting.ts';
 import { directTask, reviewProposals } from '../src/proposals.ts';
 import { initialize, insertTask } from '../src/storage.ts';
 
@@ -38,6 +39,9 @@ test('schema initialization can be repeated and preserves starter tasks and goal
   await initialize(driver);
   assert.equal(db.prepare('SELECT done FROM tasks').get()?.done, 1);
   assert.equal(db.prepare('SELECT title FROM goals').get()?.title, 'A goal');
+  db.prepare('INSERT INTO meeting_tasks(meeting_key, task_id) VALUES (?, ?)').run('meeting', 1);
+  await initialize(driver);
+  assert.equal(db.prepare('SELECT task_id FROM meeting_tasks').get()?.task_id, 1);
   db.close();
 });
 
@@ -85,4 +89,32 @@ test('goal-linked tasks persist and an invalid goal leaves no partial task', asy
     ['Write draft', 10], ['Buy groceries', null],
   ]);
   db.close();
+});
+
+const nextEvent = {
+  calendarId: 'personal', id: 'review', title: 'Design review', allDay: false,
+  startDate: '2027-01-19T13:00:00Z', endDate: '2027-01-19T13:30:00Z',
+};
+
+test('next meeting skips all-day and started events and picks the earliest upcoming time', () => {
+  const now = Date.parse('2027-01-19T12:15:00Z');
+  const past = { ...nextEvent, startDate: '2027-01-19T12:00:00Z' };
+  const allDay = { ...nextEvent, allDay: true, startDate: '2027-01-19T12:20:00Z' };
+  const later = { ...nextEvent, startDate: '2027-01-19T15:00:00Z' };
+  assert.equal(nextMeeting([later, past, allDay, nextEvent], now), nextEvent);
+  assert.equal(nextMeeting([past, allDay], now), undefined);
+});
+
+test('meeting task keys identify a calendar occurrence rather than a recurring series', () => {
+  assert.equal(meetingKey(nextEvent), meetingKey({ ...nextEvent, startDate: new Date(nextEvent.startDate) }));
+  assert.notEqual(meetingKey(nextEvent), meetingKey({ ...nextEvent, calendarId: 'work' }));
+  assert.notEqual(meetingKey(nextEvent), meetingKey({ ...nextEvent, startDate: '2027-01-26T13:00:00Z' }));
+});
+
+test('the draft uses the selected meeting and task, with honest placeholders when context is missing', () => {
+  const input = messagePrompt(nextEvent, 'Email Sam the agenda');
+  assert.match(input, /Email Sam the agenda/);
+  assert.match(input, /Design review/);
+  assert.match(input, /Do not invent/);
+  assert.match(messageTemplate(nextEvent), /\[Add your message here\]/);
 });

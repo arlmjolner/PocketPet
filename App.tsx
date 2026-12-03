@@ -4,6 +4,8 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import AI from './modules/pocket-ai';
 import { HatchCompanion } from './src/HatchCompanion';
+import { NextMeeting } from './src/NextMeeting';
+import { nextMeeting } from './src/meeting';
 import { confirmEvent, destination, upcoming, type DeviceCalendar, type Event } from './src/calendar';
 import { directTask, reviewProposals, type Proposal } from './src/proposals';
 import { initialize, insertTask, type Goal, type Task } from './src/storage';
@@ -139,6 +141,8 @@ function Home() {
     <SafeAreaView style={styles.root}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text accessibilityRole="header" style={styles.title}>PocketPet</Text>
+        <NextMeeting event={nextMeeting(events ?? [], Date.now())} tasks={tasks}
+          aiReady={status === 'available'} busy={busy} />
         <HatchCompanion state={busy ? "working" : review ? "confirm" : proposals.length ? "review" : "idle"} />
         <Text>On-device AI: {status}</Text>
         <Button title="Check AI availability" onPress={checkAI} disabled={busy} />
@@ -176,6 +180,14 @@ function Home() {
           <Button title="Ask PocketPet" onPress={() => infer(false)}
             disabled={busy || status !== 'available' || !capture.trim()} />
         </View>
+        {!!capture.trim() && <Button title="Save note as task" disabled={busy}
+          onPress={() => run(async () => {
+            await insertTask(db, capture.trim(), selectedGoalId);
+            setSelectedGoalId(null);
+            changeCapture('');
+            setMessage('Task saved.');
+            await loadLists();
+          })} />}
         {!!answer && <View style={styles.card}>
           <Text selectable>{answer}</Text>
           <Button title="Save answer as task" disabled={busy} onPress={() => run(async () => {
