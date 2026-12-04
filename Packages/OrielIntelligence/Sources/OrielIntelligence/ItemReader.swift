@@ -18,7 +18,8 @@ public struct ReadingInput: Sendable {
 
 /// Why reading couldn't produce a card. Each maps to a row in UX spec section 8.
 /// What a live reading sends: snapshots while the model writes, then the finished reading.
-public enum ReadingEvent: Sendable {
+/// Snapshots are handed from the reading task to the main actor and never mutated, so this is safe.
+public enum ReadingEvent: @unchecked Sendable {
     case partial(ItemReading.PartiallyGenerated)
     case complete(ItemReading)
 }
