@@ -1,0 +1,122 @@
+name: Build IPA for AltServer
+
+# Builds an unsigned Oriel.ipa that AltServer/AltStore re-signs with your Apple ID.
+# Run it from the Actions tab ("Run workflow"), or push a tag like v0.1.0 to also
+# attach the .ipa to a GitHub Release.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick an Xcode with the iOS 27 SDK
+        run: |
+          set -e
+          ls -d /Applications/Xcode*.app || true
+          chosen=""
+          for app in $(ls -d /Applications/Xcode*.app | sort -rV); do
+            sdk=$("$app/Contents/Developer/usr/bin/xcodebuild" -showsdks 2>/dev/null | grep -o 'iphoneos[0-9.]*' | sort -V | tail -1 | sed 's/iphoneos//')
+            echo "$app -> iOS SDK $sdk"
+            if [ -n "$sdk" ] && [ "${sdk%%.*}" -ge 27 ]; then chosen="$app"; break; fi
+          done
+          if [ -z "$chosen" ]; then
+            echo "::error::No Xcode with the iOS 27 SDK on this runner. Oriel needs Xcode 27 (Foundation Models iOS 27 APIs)."
+            exit 1
+          fi
+          sudo xcode-select -s "$chosen/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install tools
+        run: |
+          brew install xcodegen ldid
+          python3 -m pip install --break-system-packages fonttools
+
+      - name: Fetch fonts (SIL Open Font License, Google Fonts)
+        run: |
+          set -e
+          dir=Packages/OrielDesign/Sources/OrielDesign/Fonts
+          base=https://github.com/google/fonts/raw/main/ofl
+          curl -fsSL -o /tmp/bodoni.ttf "$base/bodonimoda/BodoniModa%5Bopsz,wght%5D.ttf"
+          curl -fsSL -o /tmp/schibsted.ttf "$base/schibstedgrotesk/SchibstedGrotesk%5Bwght%5D.ttf"
+          # Static instances with the PostScript names OrielFonts expects.
+          python3 - <<'PY'
+          from fontTools.ttLib import TTFont
+          from fontTools.varLib.instancer import instantiateVariableFont
+          def make(src, axes, out, family, style):
+              f = TTFont(src)
+              f = instantiateVariableFont(f, axes, updateFontNames=False)
+              name = f["name"]
+              ps = f"{family}-{style}"
+              for rec in list(name.names):
+                  if rec.nameID in (1, 16): rec.string = family if rec.nameID == 1 else family
+                  if rec.nameID in (2, 17): rec.string = style
+                  if rec.nameID == 4: rec.string = f"{family} {style}"
+                  if rec.nameID == 6: rec.string = ps
+              f.save(out)
+          d = "Packages/OrielDesign/Sources/OrielDesign/Fonts"
+          make("/tmp/bodoni.ttf", {"wght": 400, "opsz": 28}, f"{d}/BodoniModa-Regular.ttf", "BodoniModa", "Regular")
+          make("/tmp/schibsted.ttf", {"wght": 400}, f"{d}/SchibstedGrotesk-Regular.ttf", "SchibstedGrotesk", "Regular")
+          make("/tmp/schibsted.ttf", {"wght": 600}, f"{d}/SchibstedGrotesk-SemiBold.ttf", "SchibstedGrotesk", "SemiBold")
+          PY
+          ls -la "$dir"
+
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Oriel.xcodeproj \
+            -scheme Oriel \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tee build.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Release-iphoneos/Oriel.app
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+
+      - name: Embed entitlements and package the .ipa
+        run: |
+          set -e
+          app=build/Build/Products/Release-iphoneos/Oriel.app
+          # Extensions first, then the app, so AltServer sees the App Group on each.
+          for appex in "$app"/PlugIns/*.appex; do
+            ldid -SConfig/sideload.entitlements "$appex"
+          done
+          ldid -SConfig/sideload.entitlements "$app"
+          mkdir -p Payload
+          cp -R "$app" Payload/
+          zip -qry Oriel.ipa Payload
+          ls -la Oriel.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oriel-ipa
+          path: Oriel.ipa
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Oriel.ipa

@@ -1,0 +1,18 @@
+[
+  {"id": "en-essay", "language": "en", "text": "Sociology 201 — Essay on social capital. 2,000 words, at least five academic sources. Submit by 18 December 2026 at 23:59 on the portal.", "expectedKind": "assignment", "expectedDate": "2026-12-18", "titleKeywords": ["essay"]},
+  {"id": "en-relative-thursday", "language": "en", "text": "Lab report due Thursday", "expectedKind": "assignment", "expectedDate": "2026-12-10", "titleKeywords": ["lab"]},
+  {"id": "en-dentist", "language": "en", "text": "Reminder: your dental appointment is on Tuesday 15 December at 10:30 with Dr Ortiz.", "expectedKind": "event", "expectedDate": "2026-12-15", "titleKeywords": ["dent"]},
+  {"id": "en-bill", "language": "en", "text": "Your electricity bill of €64.20 is due on 22/12/2026. Pay online or by direct debit.", "expectedKind": "bill", "expectedDate": "2026-12-22", "titleKeywords": ["electricity"]},
+  {"id": "en-school-letter", "language": "en", "text": "Dear parents, Year 3 will visit the science museum on Friday 11 December. Please return the permission slip by Monday 7 December.", "expectedKind": "deadline", "expectedDate": "2026-12-07", "titleKeywords": ["permission"]},
+  {"id": "en-idea", "language": "en", "text": "idea: a podcast about old maps of Madrid", "expectedKind": "idea", "expectedDate": "", "titleKeywords": ["podcast"]},
+  {"id": "en-no-date", "language": "en", "text": "Read the article on job networks someone sent me", "expectedKind": "note", "expectedDate": "", "titleKeywords": ["article"]},
+  {"id": "en-meeting", "language": "en", "text": "Design review moved to Wed 9 Dec, 15:00, room 4B.", "expectedKind": "event", "expectedDate": "2026-12-09", "titleKeywords": ["review"]},
+  {"id": "en-tax", "language": "en", "text": "Freelance quarterly tax return deadline 20 January 2027", "expectedKind": "deadline", "expectedDate": "2027-01-20", "titleKeywords": ["tax"]},
+  {"id": "en-tomorrow", "language": "en", "text": "Call the landlord about the heating tomorrow", "expectedKind": "note", "expectedDate": "2026-12-05", "titleKeywords": ["landlord"]},
+  {"id": "es-trabajo", "language": "es", "text": "Trabajo de Historia: 3.000 palabras sobre la Transición. Entrega el 16 de diciembre de 2026.", "expectedKind": "assignment", "expectedDate": "2026-12-16", "titleKeywords": ["Historia"]},
+  {"id": "es-cita", "language": "es", "text": "Cita en el médico el lunes 14 de diciembre a las 9:15", "expectedKind": "event", "expectedDate": "2026-12-14", "titleKeywords": ["médico"]},
+  {"id": "es-factura", "language": "es", "text": "Factura del agua: 38,50 €. Fecha límite de pago: 28/12/2026.", "expectedKind": "bill", "expectedDate": "2026-12-28", "titleKeywords": ["agua"]},
+  {"id": "es-colegio", "language": "es", "text": "Circular del colegio: la función de Navidad es el viernes 18 de diciembre a las 17:00. Traer el disfraz el miércoles 16.", "expectedKind": "event", "expectedDate": "2026-12-18", "titleKeywords": ["Navidad"]},
+  {"id": "es-idea", "language": "es", "text": "Idea: app para intercambiar plantas entre vecinos", "expectedKind": "idea", "expectedDate": "", "titleKeywords": ["plantas"]},
+  {"id": "es-plazo", "language": "es", "text": "Plazo para renovar el DNI: antes del 31 de enero de 2027", "expectedKind": "deadline", "expectedDate": "2027-01-31", "titleKeywords": ["DNI"]}
+]

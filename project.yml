@@ -1,0 +1,154 @@
+# XcodeGen spec. Generate the project with:  brew install xcodegen && xcodegen generate
+# The .xcodeproj is not committed; this file is the source of truth.
+name: Oriel
+
+options:
+  bundleIdPrefix: app.oriel
+  deploymentTarget:
+    iOS: "27.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    # Set your team here (or in Xcode) to run from Xcode with your own signing.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  OrielModel:
+    path: Packages/OrielModel
+  OrielDesign:
+    path: Packages/OrielDesign
+  OrielIntelligence:
+    path: Packages/OrielIntelligence
+  OrielActions:
+    path: Packages/OrielActions
+
+targets:
+  Oriel:
+    type: application
+    platform: iOS
+    sources:
+      - OrielApp
+      - Features
+      - Shared
+      - path: Resources
+        excludes:
+          - "Oriel.storekit"
+    dependencies:
+      - package: OrielModel
+      - package: OrielDesign
+      - package: OrielIntelligence
+      - package: OrielActions
+      - target: OrielShare
+      - target: OrielWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.oriel
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        INFOPLIST_KEY_CFBundleDisplayName: Oriel
+    entitlements:
+      path: Config/Oriel.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.oriel]
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.oriel]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
+        com.apple.developer.usernotifications.time-sensitive: true
+    info:
+      path: Config/Oriel-Info.plist
+      properties:
+        CFBundleDisplayName: Oriel
+        CFBundleLocalizations: [en, es]
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [remote-notification]
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Scan or photograph something to give Oriel.
+        NSCalendarsFullAccessUsageDescription: Oriel adds the dates you approve to your calendar, and can remove them again if you tap Undo.
+        NSRemindersFullAccessUsageDescription: Oriel adds the reminders you approve, and can remove them again if you tap Undo.
+        CFBundleURLTypes:
+          - CFBundleURLName: app.oriel
+            CFBundleURLSchemes: [oriel]
+
+  OrielShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - OrielShare
+      - path: Resources/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: OrielModel
+      - package: OrielDesign
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.oriel.share
+    entitlements:
+      path: Config/OrielShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.oriel]
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.oriel]
+        com.apple.developer.icloud-services: [CloudKit]
+    info:
+      path: Config/OrielShare-Info.plist
+      properties:
+        CFBundleDisplayName: Oriel
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 10
+              NSExtensionActivationSupportsFileWithMaxCount: 5
+
+  OrielWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - OrielWidgets
+      - Shared
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: OrielModel
+      - package: OrielDesign
+      - package: OrielIntelligence
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.oriel.widgets
+    entitlements:
+      path: Config/OrielWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.oriel]
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.oriel]
+        com.apple.developer.icloud-services: [CloudKit]
+    info:
+      path: Config/OrielWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: Oriel
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+schemes:
+  Oriel:
+    build:
+      targets:
+        Oriel: all
+    run:
+      config: Debug
+      storeKitConfiguration: Resources/Oriel.storekit
+    test:
+      config: Debug
+    archive:
+      config: Release

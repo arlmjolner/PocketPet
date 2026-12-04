@@ -1,0 +1,14 @@
+# Xcode (the project is generated from project.yml)
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+Payload/
+*.ipa
+*.dSYM.zip
+.DS_Store
+# Fonts are fetched in CI (OFL); add them locally per README
+Packages/OrielDesign/Sources/OrielDesign/Fonts/*.ttf

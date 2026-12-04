@@ -1,0 +1,36 @@
+{
+  "identifier" : "6F1D2A3B-ORIEL-STOREKIT",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "24.99",
+      "familyShareable" : true,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "All four companions, your own window in widgets, and cloud brains when they arrive.",
+          "displayName" : "Oriel for life",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Los cuatro compañeros, tu propia ventana en los widgets y los cerebros en la nube cuando lleguen.",
+          "displayName" : "Oriel para siempre",
+          "locale" : "es_ES"
+        }
+      ],
+      "productID" : "app.oriel.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6740000000",
+    "_storefront" : "ESP",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Give ${applicationName} something": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Dale algo a ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Tell ${applicationName} something": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Cuéntale algo a ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "What’s next in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Qué sigue en ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "What’s my next step in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Cuál es mi siguiente paso en ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Start focus in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Empieza a concentrarte con ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Focus with ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Concéntrate con ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

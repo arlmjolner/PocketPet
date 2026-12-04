@@ -1,0 +1,2696 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ Everything you give me is still saved, and I’ll read it once the window clears.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Todo lo que me des se guarda igualmente y lo leeré cuando se despeje la ventana."
+          }
+        }
+      }
+    },
+    "%@ of %lld steps done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %lld pasos hechos"
+          }
+        }
+      }
+    },
+    "%@. %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. %@."
+          }
+        }
+      }
+    },
+    "%@. Did you finish?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. ¿Has terminado?"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld min, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min, %@"
+          }
+        }
+      }
+    },
+    "%lld percent done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld por ciento hecho"
+          }
+        }
+      }
+    },
+    "20 min, due in 14 days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 min, para dentro de 14 días"
+          }
+        }
+      }
+    },
+    "A plan of small steps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un plan de pasos pequeños"
+          }
+        }
+      }
+    },
+    "About the things you gave me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre lo que me has dado"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        }
+      }
+    },
+    "Add %lld things": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Add %lld thing"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Add %lld things"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Añadir %lld cosa"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Añadir %lld cosas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add a note (optional)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade una nota (opcional)"
+          }
+        }
+      }
+    },
+    "Added %lld things.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld thing."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Added %lld things."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "He añadido %lld cosa."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "He añadido %lld cosas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Added by Oriel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido por Oriel"
+          }
+        }
+      }
+    },
+    "Adding…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadiendo…"
+          }
+        }
+      }
+    },
+    "Afternoon": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarde"
+          }
+        }
+      }
+    },
+    "All four companions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cuatro compañeros"
+          }
+        }
+      }
+    },
+    "Already done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya está hecho"
+          }
+        }
+      }
+    },
+    "Amount": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is still downloading.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence todavía se está descargando."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is turned off.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence está desactivado."
+          }
+        }
+      }
+    },
+    "Apple Intelligence isn’t available on this iPhone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence no está disponible en este iPhone."
+          }
+        }
+      }
+    },
+    "Apple Intelligence isn’t ready yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence aún no está listo."
+          }
+        }
+      }
+    },
+    "Apple Intelligence, ready": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence, listo"
+          }
+        }
+      }
+    },
+    "Archive": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivar"
+          }
+        }
+      }
+    },
+    "Ask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar"
+          }
+        }
+      }
+    },
+    "Ask about your things": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta por tus cosas"
+          }
+        }
+      }
+    },
+    "Ask me.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregúntame."
+          }
+        }
+      }
+    },
+    "Ask needs Apple Intelligence. %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para preguntar hace falta Apple Intelligence. %@"
+          }
+        }
+      }
+    },
+    "Attachment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjunto"
+          }
+        }
+      }
+    },
+    "Before I do anything": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de hacer nada"
+          }
+        }
+      }
+    },
+    "Break it into steps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividir en pasos"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendario"
+          }
+        }
+      }
+    },
+    "Calendar and Reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendario y Recordatorios"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cámara"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Check": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa"
+          }
+        }
+      }
+    },
+    "Check exactly what’s needed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira exactamente qué hace falta"
+          }
+        }
+      }
+    },
+    "Check the amount and the due date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa el importe y la fecha límite"
+          }
+        }
+      }
+    },
+    "Check the time and place": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la hora y el lugar"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Cloud brains when they arrive": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerebros en la nube cuando lleguen"
+          }
+        }
+      }
+    },
+    "Comes with lifetime": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluido con el pago único"
+          }
+        }
+      }
+    },
+    "Coming up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximamente"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        }
+      }
+    },
+    "Continue without AI": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir sin IA"
+          }
+        }
+      }
+    },
+    "Couldn’t add this. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido añadir. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Couldn’t reach the App Store. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido conectar con el App Store. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Couldn’t save this": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar"
+          }
+        }
+      }
+    },
+    "Couldn’t undo that. You can remove it in Calendar or Reminders.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido deshacer. Puedes borrarlo en Calendario o Recordatorios."
+          }
+        }
+      }
+    },
+    "Decide what comes next": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decide qué viene después"
+          }
+        }
+      }
+    },
+    "Deletes everything you gave Oriel, every plan and memory, on this iPhone and in iCloud. Things already added to Calendar or Reminders stay there.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borra todo lo que le has dado a Oriel, cada plan y cada recuerdo, en este iPhone y en iCloud. Lo que ya se añadió a Calendario o Recordatorios se queda allí."
+          }
+        }
+      }
+    },
+    "Did you finish this step?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Has terminado este paso?"
+          }
+        }
+      }
+    },
+    "Do it and send it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazlo y envíalo"
+          }
+        }
+      }
+    },
+    "Do that move": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da ese paso"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        }
+      }
+    },
+    "Done early": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He terminado antes"
+          }
+        }
+      }
+    },
+    "Done. One less thing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho. Una cosa menos."
+          }
+        }
+      }
+    },
+    "Draft the first section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un borrador de la primera parte"
+          }
+        }
+      }
+    },
+    "Due %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence el %@"
+          }
+        }
+      }
+    },
+    "Due in %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Due in %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Due in %lld days"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vence en %lld día"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vence en %lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Due today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence hoy"
+          }
+        }
+      }
+    },
+    "Due tomorrow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence mañana"
+          }
+        }
+      }
+    },
+    "Due: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrega: %@"
+          }
+        }
+      }
+    },
+    "Dusk": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atardecer"
+          }
+        }
+      }
+    },
+    "Each window fills with light as a plan moves forward.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada ventana se llena de luz a medida que avanza un plan."
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
+    "Essay on social capital, 2,000 words, due the 18th…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensayo sobre capital social, 2.000 palabras, para el día 18…"
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo"
+          }
+        }
+      }
+    },
+    "Find": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Find three sources": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca tres fuentes"
+          }
+        }
+      }
+    },
+    "Find, by words you typed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca, por las palabras que escribiste"
+          }
+        }
+      }
+    },
+    "Finish the draft": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina el borrador"
+          }
+        }
+      }
+    },
+    "Five more minutes…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinco minutitos más…"
+          }
+        }
+      }
+    },
+    "Focus": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentración"
+          }
+        }
+      }
+    },
+    "Focus timer and your steps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El temporizador y tus pasos"
+          }
+        }
+      }
+    },
+    "Focusing on %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentrándote en %@."
+          }
+        }
+      }
+    },
+    "Follows the time of day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue la hora del día"
+          }
+        }
+      }
+    },
+    "For example: “I work best after lunch.” I use these when I make plans.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ejemplo: «Trabajo mejor después de comer». Lo tengo en cuenta al hacer planes."
+          }
+        }
+      }
+    },
+    "For longer documents. Coming in an update.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para documentos más largos. Llegará en una actualización."
+          }
+        }
+      }
+    },
+    "Forget everything": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olvidarlo todo"
+          }
+        }
+      }
+    },
+    "Forget everything?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Olvidarlo todo?"
+          }
+        }
+      }
+    },
+    "Gather what’s needed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reúne lo que hace falta"
+          }
+        }
+      }
+    },
+    "Give": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar"
+          }
+        }
+      }
+    },
+    "Give Oriel Something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darle algo a Oriel"
+          }
+        }
+      }
+    },
+    "Give it a name (optional)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponle nombre (opcional)"
+          }
+        }
+      }
+    },
+    "Give me anything.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dame lo que sea."
+          }
+        }
+      }
+    },
+    "Give me anything: a photo of a handout, a message, a bill. I’ll work out what it is, and show you the one next step.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dame lo que sea: una foto de un folio, un mensaje, una factura. Averiguaré qué es y te enseñaré el siguiente paso."
+          }
+        }
+      }
+    },
+    "Give me something and I’ll find the first step.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dame algo y encontraré el primer paso."
+          }
+        }
+      }
+    },
+    "Give me something.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dame algo."
+          }
+        }
+      }
+    },
+    "Give me your first thing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dame tu primera cosa"
+          }
+        }
+      }
+    },
+    "Give something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar algo"
+          }
+        }
+      }
+    },
+    "Give this to Oriel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárselo a Oriel"
+          }
+        }
+      }
+    },
+    "Give to Oriel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dárselo a Oriel"
+          }
+        }
+      }
+    },
+    "Give: everything is saved, and read once the window clears": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar: todo se guarda y se lee cuando se despeje la ventana"
+          }
+        }
+      }
+    },
+    "Got it. I’ll read it next time you open Oriel.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entendido. Lo leeré la próxima vez que abras Oriel."
+          }
+        }
+      }
+    },
+    "Hello. I’m the one at the window.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hola. Soy quien está en la ventana."
+          }
+        }
+      }
+    },
+    "Here’s what I understood": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es lo que he entendido"
+          }
+        }
+      }
+    },
+    "Here’s what I’ll add.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es lo que voy a añadir."
+          }
+        }
+      }
+    },
+    "Hi. Fifteen minutes is enough to start.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hola. Con quince minutos basta para empezar."
+          }
+        }
+      }
+    },
+    "How I think": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo pienso"
+          }
+        }
+      }
+    },
+    "I couldn’t answer that. Try asking it another way.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No he podido responder. Prueba a preguntarlo de otra forma."
+          }
+        }
+      }
+    },
+    "I couldn’t read this one. It’s saved, and I’ll try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No he podido leer esto. Está guardado y lo intentaré más tarde."
+          }
+        }
+      }
+    },
+    "I kept this as a note. You’ll find it in Find.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo he guardado como nota. Lo encontrarás en Buscar."
+          }
+        }
+      }
+    },
+    "I think on this iPhone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pienso en este iPhone."
+          }
+        }
+      }
+    },
+    "I use Apple Intelligence, right here. What you give me isn’t uploaded or used to train anything.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso Apple Intelligence, aquí mismo. Lo que me das no se sube a ningún sitio ni se usa para entrenar nada."
+          }
+        }
+      }
+    },
+    "I’ll ask only when I need to.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo te pediré permiso cuando lo necesite."
+          }
+        }
+      }
+    },
+    "I’ll sit with you while you work.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me quedo contigo mientras trabajas."
+          }
+        }
+      }
+    },
+    "I’ll work out what it is": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Averiguaré qué es"
+          }
+        }
+      }
+    },
+    "Just save it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo guardarlo"
+          }
+        }
+      }
+    },
+    "Keep Oriel for life": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel para siempre"
+          }
+        }
+      }
+    },
+    "Keep Oriel for life.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel para siempre."
+          }
+        }
+      }
+    },
+    "Keep a morning, dusk or night window in widgets and on the Lock Screen.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja una ventana de mañana, atardecer o noche en los widgets y en la pantalla bloqueada."
+          }
+        }
+      }
+    },
+    "Keep going 10 more minutes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir 10 minutos más"
+          }
+        }
+      }
+    },
+    "Length": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensión"
+          }
+        }
+      }
+    },
+    "Lifetime unlocked. Thank you.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pago único activado. Gracias."
+          }
+        }
+      }
+    },
+    "Loading price…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando precio…"
+          }
+        }
+      }
+    },
+    "Make a plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer un plan"
+          }
+        }
+      }
+    },
+    "Mark Step Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar paso como hecho"
+          }
+        }
+      }
+    },
+    "Mark done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como hecho"
+          }
+        }
+      }
+    },
+    "Memory & brains": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memoria y cerebros"
+          }
+        }
+      }
+    },
+    "Memory and brains": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memoria y cerebros"
+          }
+        }
+      }
+    },
+    "Mm? Still here. Sleep well.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Mm? Sigo aquí. Que descanses."
+          }
+        }
+      }
+    },
+    "Morning": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Needs a date first": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero necesita una fecha"
+          }
+        }
+      }
+    },
+    "Next step": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente paso"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noche"
+          }
+        }
+      }
+    },
+    "No date. Whenever you’re ready.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin fecha. Cuando quieras."
+          }
+        }
+      }
+    },
+    "No lifetime purchase found for this Apple Account.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ninguna compra de pago único en esta cuenta de Apple."
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Nothing here yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí no hay nada aún"
+          }
+        }
+      }
+    },
+    "Nothing is added until you tap the button. You can undo each one afterwards.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se añade nada hasta que pulses el botón. Después puedes deshacer cada cosa."
+          }
+        }
+      }
+    },
+    "Nothing waiting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada pendiente"
+          }
+        }
+      }
+    },
+    "Nothing was added.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha añadido nada."
+          }
+        }
+      }
+    },
+    "Nothing yet. When I notice how you like things, it shows up here, and you can switch it off.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada todavía. Cuando note cómo te gustan las cosas, aparecerá aquí y podrás desactivarlo."
+          }
+        }
+      }
+    },
+    "Nothing’s waiting. Enjoy it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay nada pendiente. Disfrútalo."
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaciones"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "On this iPhone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este iPhone"
+          }
+        }
+      }
+    },
+    "One moment…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un momento…"
+          }
+        }
+      }
+    },
+    "One payment. No subscription. Shared with your family.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo pago. Sin suscripción. Se comparte con tu familia."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Open Thing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir cosa"
+          }
+        }
+      }
+    },
+    "Or add it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O añádelo"
+          }
+        }
+      }
+    },
+    "Oriel can’t add to Calendar. You can allow it in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel no puede añadir al Calendario. Puedes permitirlo en Ajustes."
+          }
+        }
+      }
+    },
+    "Oriel can’t add to Reminders. You can allow it in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel no puede añadir a Recordatorios. Puedes permitirlo en Ajustes."
+          }
+        }
+      }
+    },
+    "Oriel is free and unlimited. If it helps, one payment adds a little more and keeps it going.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel es gratis y sin límites. Si te ayuda, un solo pago añade un poco más y lo mantiene vivo."
+          }
+        }
+      }
+    },
+    "Oriel uses your private iCloud database. Nobody else, Oriel included, can read it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel usa tu base de datos privada de iCloud. Nadie más, ni siquiera Oriel, puede leerla."
+          }
+        }
+      }
+    },
+    "Overdue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vencido"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página %lld de %lld"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        }
+      }
+    },
+    "Pay it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Págala"
+          }
+        }
+      }
+    },
+    "Pay: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagar: %@"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
+          }
+        }
+      }
+    },
+    "Planning…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificando…"
+          }
+        }
+      }
+    },
+    "Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Prepare what you need to bring": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepara lo que tienes que llevar"
+          }
+        }
+      }
+    },
+    "Private Cloud Compute": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute"
+          }
+        }
+      }
+    },
+    "Private Cloud Compute for longer documents, in a future update.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute para documentos más largos, en una próxima actualización."
+          }
+        }
+      }
+    },
+    "Psst. The Start button is right below.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psst. El botón de empezar está justo debajo."
+          }
+        }
+      }
+    },
+    "Read it once and fix": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reléelo una vez y corrige"
+          }
+        }
+      }
+    },
+    "Read on this iPhone, never uploaded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se lee en este iPhone, nunca se sube"
+          }
+        }
+      }
+    },
+    "Reading it now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyéndolo ahora"
+          }
+        }
+      }
+    },
+    "Reading…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo…"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar %@"
+          }
+        }
+      }
+    },
+    "Reread the brief and mark what’s asked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relee el enunciado y marca lo que se pide"
+          }
+        }
+      }
+    },
+    "Restore purchase": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar"
+          }
+        }
+      }
+    },
+    "Review %lld actions": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld action"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld actions"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Revisar %lld acción"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Revisar %lld acciones"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        }
+      }
+    },
+    "Saved. I’ll read it once the window clears.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado. Lo leeré cuando se despeje la ventana."
+          }
+        }
+      }
+    },
+    "Saves a note, task or date for Oriel to read and plan.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda una nota, tarea o fecha para que Oriel la lea y la planifique."
+          }
+        }
+      }
+    },
+    "Saving…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardando…"
+          }
+        }
+      }
+    },
+    "Scan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanear"
+          }
+        }
+      }
+    },
+    "Search everything you gave me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca en todo lo que me has dado"
+          }
+        }
+      }
+    },
+    "Shape": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        }
+      }
+    },
+    "Something you gave me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo que me diste"
+          }
+        }
+      }
+    },
+    "Something’s wrong? Fix it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Algo está mal? Corrígelo"
+          }
+        }
+      }
+    },
+    "Start %lld minutes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Start %lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Start %lld minutes"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Empezar %lld minuto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Empezar %lld minutos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Start Focus": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar a concentrarse"
+          }
+        }
+      }
+    },
+    "Starts a Focus timer on your next step.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pone en marcha el temporizador con tu siguiente paso."
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso"
+          }
+        }
+      }
+    },
+    "Still reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún leyendo"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar"
+          }
+        }
+      }
+    },
+    "Stop for now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar por ahora"
+          }
+        }
+      }
+    },
+    "Synced with your iCloud account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizado con tu cuenta de iCloud"
+          }
+        }
+      }
+    },
+    "Tell me something to remember": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuéntame algo que deba recordar"
+          }
+        }
+      }
+    },
+    "Tells you the one next step Oriel suggests.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te dice el siguiente paso que sugiere Oriel."
+          }
+        }
+      }
+    },
+    "That tickles.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eso hace cosquillas."
+          }
+        }
+      }
+    },
+    "The App Store couldn’t confirm this purchase. Try Restore in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El App Store no ha podido confirmar la compra. Prueba Restaurar dentro de un momento."
+          }
+        }
+      }
+    },
+    "The drop and the cloud join the blob and the pebble.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La gota y la nube se unen a la mancha y la piedra."
+          }
+        }
+      }
+    },
+    "The one thing to do next, with the window.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo siguiente que hacer, con la ventana."
+          }
+        }
+      }
+    },
+    "The purchase didn’t go through. You haven’t been charged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra no se ha completado. No se te ha cobrado nada."
+          }
+        }
+      }
+    },
+    "The window is fogged for now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ventana está empañada por ahora."
+          }
+        }
+      }
+    },
+    "There’s no step to focus on yet. Make a plan in Oriel first.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ningún paso en el que concentrarse. Primero haz un plan en Oriel."
+          }
+        }
+      }
+    },
+    "Thing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa"
+          }
+        }
+      }
+    },
+    "Thing in Oriel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa en Oriel"
+          }
+        }
+      }
+    },
+    "Things you give me will wait here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que me des esperará aquí."
+          }
+        }
+      }
+    },
+    "Thinking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pensando"
+          }
+        }
+      }
+    },
+    "This can’t be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede deshacer."
+          }
+        }
+      }
+    },
+    "This looks like a bill.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece una factura."
+          }
+        }
+      }
+    },
+    "This looks like a deadline.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece una fecha límite."
+          }
+        }
+      }
+    },
+    "This looks like a note.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece una nota."
+          }
+        }
+      }
+    },
+    "This looks like an assignment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece un trabajo."
+          }
+        }
+      }
+    },
+    "This looks like an event.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece un evento."
+          }
+        }
+      }
+    },
+    "This looks like an idea.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parece una idea."
+          }
+        }
+      }
+    },
+    "Time’s up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se acabó el tiempo"
+          }
+        }
+      }
+    },
+    "Tomorrow is already planned. Rest.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana ya está planificado. Descansa."
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        }
+      }
+    },
+    "Undone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshecho"
+          }
+        }
+      }
+    },
+    "Unlock for %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear por %@"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor"
+          }
+        }
+      }
+    },
+    "Waiting for approval. Oriel unlocks as soon as it’s approved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando aprobación. Oriel se desbloqueará en cuanto se apruebe."
+          }
+        }
+      }
+    },
+    "Waiting to be read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando a ser leído"
+          }
+        }
+      }
+    },
+    "What": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué"
+          }
+        }
+      }
+    },
+    "What I’d do": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que yo haría"
+          }
+        }
+      }
+    },
+    "What I’ve learned": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que he aprendido"
+          }
+        }
+      }
+    },
+    "What bills do I have?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué facturas tengo?"
+          }
+        }
+      }
+    },
+    "What should I keep?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué guardo?"
+          }
+        }
+      }
+    },
+    "What still works": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que sigue funcionando"
+          }
+        }
+      }
+    },
+    "What you give me is read on this iPhone. It isn’t uploaded or used to train anything.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que me das se lee en este iPhone. No se sube ni se usa para entrenar nada."
+          }
+        }
+      }
+    },
+    "What’s My Next Step": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuál es mi siguiente paso"
+          }
+        }
+      }
+    },
+    "What’s due this week?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué vence esta semana?"
+          }
+        }
+      }
+    },
+    "When": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo"
+          }
+        }
+      }
+    },
+    "When is my essay due?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuándo tengo que entregar el ensayo?"
+          }
+        }
+      }
+    },
+    "When you approve adding something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando apruebes añadir algo"
+          }
+        }
+      }
+    },
+    "When you first scan something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera vez que escanees algo"
+          }
+        }
+      }
+    },
+    "When you first start a Focus timer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera vez que pongas el temporizador"
+          }
+        }
+      }
+    },
+    "Where were we?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Por dónde íbamos?"
+          }
+        }
+      }
+    },
+    "Who sits by your window?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quién se sienta en tu ventana?"
+          }
+        }
+      }
+    },
+    "Window in widgets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventana en los widgets"
+          }
+        }
+      }
+    },
+    "Write a rough outline": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un esquema rápido"
+          }
+        }
+      }
+    },
+    "Write down the first small move": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apunta el primer paso pequeño"
+          }
+        }
+      }
+    },
+    "Write it down": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbelo"
+          }
+        }
+      }
+    },
+    "Yes, it’s done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí, está hecho"
+          }
+        }
+      }
+    },
+    "You can also share from any app: look for Oriel in the share sheet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También puedes compartir desde cualquier app: busca Oriel en el menú Compartir."
+          }
+        }
+      }
+    },
+    "You can change how I think later, in Memory & brains.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cambiar cómo pienso más tarde, en Memoria y cerebros."
+          }
+        }
+      }
+    },
+    "You told me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me lo dijiste tú"
+          }
+        }
+      }
+    },
+    "You unchecked it %lld of %lld times": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo desmarcaste %lld de %lld veces"
+          }
+        }
+      }
+    },
+    "You usually don’t want a plan of steps.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente no quieres un plan de pasos."
+          }
+        }
+      }
+    },
+    "You usually don’t want deadlines in your calendar.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente no quieres las fechas límite en tu calendario."
+          }
+        }
+      }
+    },
+    "You usually don’t want reminders.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente no quieres recordatorios."
+          }
+        }
+      }
+    },
+    "You usually skip this suggestion.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente te saltas esta sugerencia."
+          }
+        }
+      }
+    },
+    "Your companion": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compañero"
+          }
+        }
+      }
+    },
+    "Your companion is asleep. Tap to wake it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compañero está dormido. Tócalo para despertarlo."
+          }
+        }
+      }
+    },
+    "Your companion is focusing with you.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compañero se concentra contigo."
+          }
+        }
+      }
+    },
+    "Your companion. Tap to say hi.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compañero. Tócalo para saludar."
+          }
+        }
+      }
+    },
+    "Your next step": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu siguiente paso"
+          }
+        }
+      }
+    },
+    "Your window, your sky": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ventana, tu cielo"
+          }
+        }
+      }
+    },
+    "iCloud is off. Everything stays on this iPhone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud está desactivado. Todo se queda en este iPhone."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
