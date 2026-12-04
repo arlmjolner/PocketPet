@@ -102,11 +102,22 @@ public final class UnderstandingService {
         intention.kind = IntentionKind(rawValue: reading.kind.rawValue) ?? .note
         intention.title = reading.title.isEmpty ? Self.fallbackTitle(item.text) : reading.title
 
-        let resolved = DateResolver.resolve(date: reading.date, time: reading.time, today: now())
-        intention.dueDate = resolved.date
-
         var unsure = Set(reading.unsureFields.map { $0.lowercased() })
+        var resolved = DateResolver.resolve(date: reading.date, time: reading.time, today: now())
+        if let found = TextDateFinder.find(in: item.text, today: now()) {
+            if resolved.date == nil {
+                // The model missed a date that is plainly written: use ours, it's not a guess.
+                resolved = DateResolver.resolve(date: found.date, time: found.time, today: now())
+                if resolved.date != nil { unsure.remove("date"); unsure.remove("time") }
+            }
+            intention.title = TextDateFinder.strip(found.phrase, from: intention.title)
+        }
+        intention.dueDate = resolved.date
         if resolved.isPast { unsure.insert("date") }
+        // A missing date is only worth checking for things that normally have one.
+        if resolved.date == nil, [.note, .idea].contains(intention.kind) {
+            unsure.remove("date"); unsure.remove("time")
+        }
         intention.unsureFieldsJSON = try? JSONEncoder().encode(Array(unsure).sorted())
 
         var fields: [String: String] = [:]
@@ -116,7 +127,11 @@ public final class UnderstandingService {
 
         // Memories can start a suggestion unchecked; the person can still tick it.
         let memory = MemoryService(context: context)
-        let suggestions = reading.suggestedActions.map {
+        let allowed = Self.allowedActions(kind: intention.kind, hasDate: resolved.date != nil)
+        var seen = Set<String>()
+        let suggestions = reading.suggestedActions
+            .filter { allowed.contains($0.kind.rawValue) && seen.insert($0.kind.rawValue).inserted }
+            .map {
             SuggestedActionRecord(kind: $0.kind.rawValue, label: $0.label,
                                   selected: !memory.prefersWithout($0.kind.rawValue))
         }
@@ -138,6 +153,19 @@ public final class UnderstandingService {
             note.givenItem = item
         default:
             item.status = .failed
+        }
+    }
+
+    /// Which suggestions make sense, whatever the model proposed (seen on device:
+    /// "Add note to calendar" for "Hola"). Calendar needs a date; notes get nothing
+    /// unless dated; one suggestion per kind.
+    static func allowedActions(kind: IntentionKind, hasDate: Bool) -> Set<String> {
+        switch kind {
+        case .note: hasDate ? ["addReminder"] : []
+        case .idea: ["makePlan"]
+        case .event: hasDate ? ["addToCalendar", "addReminder"] : []
+        case .bill: hasDate ? ["addToCalendar", "addReminder"] : ["addReminder"]
+        case .assignment, .deadline: hasDate ? ["addToCalendar", "addReminder", "makePlan"] : ["addReminder", "makePlan"]
         }
     }
 

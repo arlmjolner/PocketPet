@@ -1381,6 +1381,16 @@
         }
       }
     },
+    "No date. Tap to add one": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin fecha. Toca para añadirla"
+          }
+        }
+      }
+    },
     "No date. Whenever you’re ready.": {
       "localizations": {
         "es": {
@@ -2047,6 +2057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sincronizado con tu cuenta de iCloud"
+          }
+        }
+      }
+    },
+    "Tap to add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para añadir"
           }
         }
       }

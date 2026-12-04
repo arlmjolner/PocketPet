@@ -47,7 +47,13 @@ struct GiveView: View {
         .background(Color.orielWall)
         .overlay(alignment: .top) { toast }
         .sheet(item: $understanding) { item in UnderstandView(item: item) }
-        .onAppear { editorFocused = true }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { editorFocused = false }
+            }
+        }
         .onChange(of: photoItem) { _, item in Task { await addPhoto(item) } }
         .fileImporter(isPresented: $showFileImporter,
                       allowedContentTypes: [.pdf, .image, .plainText]) { result in
@@ -151,6 +157,7 @@ struct GiveView: View {
 
     private func give() {
         do {
+            editorFocused = false
             let item = try GiveService(context: context).give(draft)
             draft = GiveService.Draft()
             if ai.state.isAvailable {

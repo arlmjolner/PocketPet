@@ -56,7 +56,9 @@ public struct OnDeviceReader: ReadingSource {
     Decide what kind of thing it is and pull out its details.
     Only use what the item states. DO NOT guess dates, times, amounts or lengths: \
     leave them empty and list them as unsure.
-    Suggest only actions that clearly help with this item.
+    Dates may be written in English or Spanish, for example "14 diciembre" or "Dec 14".
+    An exam, test or appointment on a day is an event. Homework or work to hand in is an assignment.
+    Suggest only actions that clearly help with this item. A greeting or a short plain note needs no actions.
     """
 
     /// Share of the context window the item itself may use; the rest is instructions,

@@ -102,3 +102,39 @@ struct DateResolverTests {
         #expect(Calendar.current.component(.minute, from: date) == 30)
     }
 }
+
+struct TextDateFinderTests {
+    let today = ISO8601DateFormatter().date(from: "2026-12-04T10:00:00Z")!
+
+    @Test func spanishDayAndMonthWithoutYear() throws {
+        let match = try #require(TextDateFinder.find(in: "Examen antropologia 14 diciembre", today: today))
+        #expect(match.date == "2026-12-14")
+        #expect(TextDateFinder.strip(match.phrase, from: "Examen antropologia 14 diciembre") == "Examen antropologia")
+    }
+
+    @Test func pastDayMeansNextYear() throws {
+        #expect(TextDateFinder.find(in: "Cumple de Ana 2 de diciembre", today: today)?.date == "2027-12-02")
+    }
+
+    @Test func englishAndTime() throws {
+        let match = try #require(TextDateFinder.find(in: "Design review moved to Wed 9 Dec, 15:00", today: today))
+        #expect(match.date == "2026-12-09")
+        #expect(match.time == "15:00")
+    }
+
+    @Test func wordCountsAreNotDates() {
+        #expect(TextDateFinder.find(in: "3.000 palabras sobre la Transición", today: today) == nil)
+        #expect(TextDateFinder.find(in: "Hola", today: today) == nil)
+    }
+}
+
+struct SuggestionRuleTests {
+    @Test func notesWithoutADateGetNoActions() {
+        #expect(UnderstandingService.allowedActions(kind: .note, hasDate: false).isEmpty)
+    }
+
+    @Test func calendarNeedsADate() {
+        #expect(!UnderstandingService.allowedActions(kind: .assignment, hasDate: false).contains("addToCalendar"))
+        #expect(UnderstandingService.allowedActions(kind: .event, hasDate: true).contains("addToCalendar"))
+    }
+}

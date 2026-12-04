@@ -132,12 +132,17 @@ struct UnderstandView: View {
                 if let value = row.value {
                     Text(value).font(.orielBody).foregroundStyle(Color.orielInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                } else if phase != .reading {
+                    // Reading finished and there's nothing here: say so, don't look like loading.
+                    Text(row.id == "date" ? "No date. Tap to add one" : "Tap to add")
+                        .font(.orielBody).foregroundStyle(Color.orielInkSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Capsule().fill(Color.orielRule).frame(height: 10).frame(maxWidth: 160)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityLabel("Still reading")
                 }
-                if unsure {
+                if unsure && row.value != nil {
                     Text("Check")
                         .font(.orielCaption)
                         .padding(.horizontal, 8).padding(.vertical, 2)
