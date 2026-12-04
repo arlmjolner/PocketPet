@@ -66,29 +66,7 @@ struct OnboardingView: View {
     private var companion: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Who sits by your window?").font(.orielHeadline(32))
-            HStack(spacing: 12) {
-                ForEach(CompanionShape.allCases, id: \.self) { option in
-                    let locked = !option.isFree && !purchases.hasLifetime
-                    Button {
-                        if locked { showUnlock = true } else { shapeRaw = option.rawValue }
-                    } label: {
-                        CompanionView(shape: option)
-                            .frame(width: 44, height: 40)
-                            .allowsHitTesting(false)
-                            .opacity(locked ? 0.35 : 1)
-                            .frame(maxWidth: .infinity, minHeight: 64)
-                            .overlay(RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.orielInk, lineWidth: option == shape ? 1.5 : 0.5))
-                            .overlay(alignment: .topTrailing) {
-                                if locked { Image(systemName: "lock.fill").font(.caption2).padding(6) }
-                            }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(option.rawValue.capitalized))
-                    .accessibilityHint(locked ? Text("Comes with lifetime") : Text(""))
-                    .accessibilityAddTraits(option == shape ? .isSelected : [])
-                }
-            }
+            CompanionPicker(selection: $shapeRaw, hasLifetime: purchases.hasLifetime) { showUnlock = true }
             TextField("Give it a name (optional)", text: $name)
                 .font(.orielBody)
                 .focused($nameFocused)

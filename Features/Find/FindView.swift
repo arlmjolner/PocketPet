@@ -22,6 +22,7 @@ struct FindView: View {
     @Environment(AppRouter.self) private var router
     @State private var search = ""
     @State private var filter: Filter = .all
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -66,10 +67,17 @@ struct FindView: View {
             }
             .overlay { emptyState }
             .navigationDestination(for: UUID.self) { id in
-                // Intention detail arrives in milestone 3.
-                Text(intentions.first { $0.id == id }?.title ?? "")
-                    .font(.orielHeadline(28))
+                if let intention = intentions.first(where: { $0.id == id }) {
+                    IntentionDetailView(intention: intention)
+                }
             }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel("Settings")
+                }
+            }
+            .sheet(isPresented: $showSettings) { SettingsView() }
         }
     }
 

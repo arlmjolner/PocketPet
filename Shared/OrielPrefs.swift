@@ -13,6 +13,8 @@ enum OrielPrefs {
         static let lifetime = "lifetime"
         /// "live" (follows the time of day) or a SkyState raw value. Lifetime only.
         static let windowTheme = "windowTheme"
+        /// "system", "light" or "dark".
+        static let appearance = "appearance"
     }
 
     static var hasLifetime: Bool { suite.bool(forKey: Key.lifetime) }

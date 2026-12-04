@@ -15,6 +15,8 @@ public final class AskService {
     static let instructions = """
     You answer questions about the things a person saved in Oriel: assignments, events, deadlines, bills, ideas and notes.
     Always search with the searchThings tool before answering. Answer only from what the tool returns.
+    For questions about time ("this week", "this month", "tomorrow"), leave the query empty and set withinDays.
+    For questions about a subject ("my essay", "the exam"), put the subject words in the query.
     If nothing matches, say you couldn't find it. Answer in one to three short sentences, in the question's language.
     """
 
@@ -65,7 +67,7 @@ struct SearchThingsTool: Tool {
 
     @Generable
     struct Arguments {
-        @Guide(description: "A few words to look for, or empty to match everything")
+        @Guide(description: "Subject words to look for, such as exam or essay. Never time words like week or month. Empty to match everything")
         var query: String
         @Guide(description: "Only things due within this many days from today; 0 means any date", .range(0...365))
         var withinDays: Int
@@ -76,31 +78,62 @@ struct SearchThingsTool: Tool {
         return lines.isEmpty ? "No matching things." : lines.joined(separator: "\n")
     }
 
+    /// Words that describe time or the question itself, never a thing's title
+    /// (seen on device: "This month?" searched for the word "month" and found nothing).
+    static let timeWords: [String: Int] = [
+        "today": 1, "hoy": 1, "tonight": 1, "tomorrow": 2, "mañana": 2, "manana": 2,
+        "week": 7, "weeks": 14, "semana": 7, "semanas": 14,
+        "month": 31, "months": 62, "mes": 31, "meses": 62, "year": 365, "año": 365
+    ]
+    static let stopWords: Set<String> = [
+        "what", "whats", "what's", "when", "which", "is", "are", "do", "does", "i", "my", "have", "has", "due",
+        "this", "next", "the", "a", "an", "for", "in", "on", "of", "to", "anything", "things", "thing",
+        "qué", "que", "cuándo", "cuando", "tengo", "mis", "mi", "el", "la", "los", "las", "de", "del", "en",
+        "este", "esta", "próximo", "proximo", "próxima", "proxima", "hay", "algo", "cosas", "para", "vence", "entregar"
+    ]
+
     @MainActor
     static func search(container: ModelContainer, arguments: Arguments, now: Date) -> [String] {
         let context = ModelContext(container)
         let all = (try? context.fetch(FetchDescriptor<Intention>(predicate: #Predicate { !$0.archived }))) ?? []
-        let words = arguments.query.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
-        let end = Calendar.current.date(byAdding: .day, value: arguments.withinDays, to: now)
+        let raw = arguments.query.lowercased()
+            .components(separatedBy: CharacterSet.alphanumerics.inverted.subtracting(CharacterSet(charactersIn: "'’")))
+            .filter { !$0.isEmpty }
+        var withinDays = arguments.withinDays
+        for word in raw { if let days = timeWords[word], withinDays == 0 { withinDays = days } }
+        let words = raw.filter { timeWords[$0] == nil && !stopWords.contains($0) && $0.count > 1 }
 
-        return all
-            .filter { intention in
-                if arguments.withinDays > 0 {
-                    guard let due = intention.dueDate, let end, due <= end, due >= Calendar.current.startOfDay(for: now) else { return false }
+        func run(_ words: [String]) -> [Intention] {
+            let start = Calendar.current.startOfDay(for: now)
+            let end = Calendar.current.date(byAdding: .day, value: withinDays, to: start)
+            return all.filter { intention in
+                if withinDays > 0 {
+                    guard let due = intention.dueDate, let end, due >= start, due < end else { return false }
                 }
                 guard !words.isEmpty else { return true }
                 let haystack = ([intention.title, intention.givenItem?.text ?? ""] + intention.fields.values)
                     .joined(separator: " ").lowercased()
-                return words.contains { haystack.contains($0) }
+                    .folding(options: .diacriticInsensitive, locale: nil)
+                return words.contains { haystack.contains($0.folding(options: .diacriticInsensitive, locale: nil)) }
             }
+        }
+
+        // Words first; if they match nothing, fall back to everything in the time window.
+        var found = run(words)
+        if found.isEmpty && !words.isEmpty && withinDays > 0 { found = run([]) }
+        return found
             .sorted { ($0.dueDate ?? .distantFuture) < ($1.dueDate ?? .distantFuture) }
             .prefix(8)
-            .map(line)
+            .map { line($0, now: now) }
     }
 
-    static func line(_ i: Intention) -> String {
+    static func line(_ i: Intention, now: Date) -> String {
         var parts = ["\(i.kind.rawValue): \(i.title)"]
-        if let due = i.dueDate { parts.append("due \(due.formatted(.iso8601.year().month().day()))") }
+        if let due = i.dueDate {
+            let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: now),
+                                                       to: Calendar.current.startOfDay(for: due)).day ?? 0
+            parts.append("due \(due.formatted(.iso8601.year().month().day())) (in \(days) days)")
+        }
         for (k, v) in i.fields.sorted(by: { $0.key < $1.key }) { parts.append("\(k) \(v)") }
         let steps = i.steps ?? []
         if !steps.isEmpty { parts.append("\(steps.filter { $0.doneAt != nil }.count) of \(steps.count) steps done") }

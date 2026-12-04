@@ -37,13 +37,13 @@ struct NowView: View {
         .background(Color.orielWall)
         .overlay(alignment: .topTrailing) {
             Button { showSettings = true } label: {
-                Image(systemName: "slider.horizontal.3").font(.system(size: 17))
+                Image(systemName: "gearshape").font(.system(size: 18))
                     .foregroundStyle(Color.orielInk).frame(width: 44, height: 44)
             }
-            .accessibilityLabel("Memory and brains")
+            .accessibilityLabel("Settings")
             .padding(.trailing, 8)
         }
-        .sheet(isPresented: $showSettings) { MemoryAndBrainsView() }
+        .sheet(isPresented: $showSettings) { SettingsView() }
         .task {
             // Sky and "Due today" stay right if the app stays open.
             while !Task.isCancelled {

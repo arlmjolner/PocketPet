@@ -65,6 +65,7 @@ struct RootView: View {
     @AppStorage("noAISeenFor") private var noAISeenFor = ""
     @State private var showNoAI = false
     @AppStorage(OrielPrefs.Key.onboarded, store: OrielPrefs.suite) private var onboarded = false
+    @AppStorage(OrielPrefs.Key.appearance, store: OrielPrefs.suite) private var appearance = "system"
     @AppStorage(OrielPrefs.Key.companionShape, store: OrielPrefs.suite) private var shapeRaw = CompanionShape.blob.rawValue
 
     /// The chosen companion, or the blob if it needs lifetime and lifetime isn't owned.
@@ -92,6 +93,7 @@ struct RootView: View {
             }
         }
         .environment(\.companionShape, shape)
+        .preferredColorScheme(appearance == "light" ? .light : appearance == "dark" ? .dark : nil)
         .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { _ in })) {
             OnboardingView {
                 onboarded = true

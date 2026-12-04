@@ -61,6 +61,16 @@
         }
       }
     },
+    "%lld of %lld done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld hechos"
+          }
+        }
+      }
+    },
     "%lld percent done": {
       "localizations": {
         "es": {
@@ -87,6 +97,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un plan de pasos pequeños"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información"
           }
         }
       }
@@ -157,6 +177,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añade una nota (opcional)"
+          }
+        }
+      }
+    },
+    "Add to Calendar or Reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a Calendario o Recordatorios"
+          }
+        }
+      }
+    },
+    "Added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido"
           }
         }
       }
@@ -241,6 +281,26 @@
         }
       }
     },
+    "Allow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        }
+      }
+    },
     "Already done": {
       "localizations": {
         "es": {
@@ -257,6 +317,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importe"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apariencia"
+          }
+        }
+      }
+    },
+    "Apple Intelligence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence"
           }
         }
       }
@@ -361,6 +441,16 @@
         }
       }
     },
+    "Assignment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trabajo"
+          }
+        }
+      }
+    },
     "Attachment": {
       "localizations": {
         "es": {
@@ -377,6 +467,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antes de hacer nada"
+          }
+        }
+      }
+    },
+    "Bill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factura"
+          }
+        }
+      }
+    },
+    "Blob": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancha"
           }
         }
       }
@@ -481,6 +591,16 @@
         }
       }
     },
+    "Cloud": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nube"
+          }
+        }
+      }
+    },
     "Cloud brains when they arrive": {
       "localizations": {
         "es": {
@@ -571,12 +691,52 @@
         }
       }
     },
+    "Dark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuro"
+          }
+        }
+      }
+    },
+    "Deadline": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha límite"
+          }
+        }
+      }
+    },
     "Decide what comes next": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Decide qué viene después"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete this?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esto?"
           }
         }
       }
@@ -657,6 +817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escribe un borrador de la primera parte"
+          }
+        }
+      }
+    },
+    "Drop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gota"
           }
         }
       }
@@ -777,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ensayo sobre capital social, 2.000 palabras, para el día 18…"
+          }
+        }
+      }
+    },
+    "Event": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evento"
           }
         }
       }
@@ -1111,6 +1291,16 @@
         }
       }
     },
+    "How I think, and what I’ve learned about how you like things.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo pienso y lo que he aprendido sobre cómo te gustan las cosas."
+          }
+        }
+      }
+    },
     "I couldn’t answer that. Try asking it another way.": {
       "localizations": {
         "es": {
@@ -1157,6 +1347,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uso Apple Intelligence, aquí mismo. Lo que me das no se sube a ningún sitio ni se usa para entrenar nada."
+          }
+        }
+      }
+    },
+    "Idea": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idea"
+          }
+        }
+      }
+    },
+    "Its plan goes too. Things already added to Calendar or Reminders stay there.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su plan también se elimina. Lo que ya se añadió a Calendario o Recordatorios se queda allí."
           }
         }
       }
@@ -1241,6 +1451,16 @@
         }
       }
     },
+    "Language": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        }
+      }
+    },
     "Length": {
       "localizations": {
         "es": {
@@ -1261,12 +1481,42 @@
         }
       }
     },
+    "Light (white wall)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro (pared blanca)"
+          }
+        }
+      }
+    },
+    "Limited": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limitado"
+          }
+        }
+      }
+    },
     "Loading price…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cargando precio…"
+          }
+        }
+      }
+    },
+    "Make a new plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer un plan nuevo"
           }
         }
       }
@@ -1297,6 +1547,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marcar como hecho"
+          }
+        }
+      }
+    },
+    "Mark not done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como no hecho"
+          }
+        }
+      }
+    },
+    "Match iPhone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como el iPhone"
           }
         }
       }
@@ -1411,12 +1681,32 @@
         }
       }
     },
+    "No steps yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay pasos."
+          }
+        }
+      }
+    },
     "Not now": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota"
           }
         }
       }
@@ -1511,6 +1801,26 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado"
+          }
+        }
+      }
+    },
     "On this iPhone": {
       "localizations": {
         "es": {
@@ -1601,6 +1911,26 @@
         }
       }
     },
+    "Oriel only asks when it needs something. To turn a permission off, use the Settings app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel solo pide permiso cuando lo necesita. Para quitar un permiso, usa la app Ajustes."
+          }
+        }
+      }
+    },
+    "Oriel speaks English and Spanish. iPhone sets each app’s language in the Settings app, under Oriel → Language.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oriel habla inglés y español. El iPhone elige el idioma de cada app en Ajustes, en Oriel → Idioma."
+          }
+        }
+      }
+    },
     "Oriel uses your private iCloud database. Nobody else, Oriel included, can read it.": {
       "localizations": {
         "es": {
@@ -1661,12 +1991,42 @@
         }
       }
     },
+    "Pebble": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piedra"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permisos"
+          }
+        }
+      }
+    },
     "Photo": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
           }
         }
       }
@@ -1791,12 +2151,42 @@
         }
       }
     },
+    "Remove date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar fecha"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renombrar"
+          }
+        }
+      }
+    },
     "Reread the brief and mark what’s asked": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Relee el enunciado y marca lo que se pide"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
           }
         }
       }
@@ -1917,6 +2307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Busca en todo lo que me has dado"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
@@ -2281,12 +2681,32 @@
         }
       }
     },
+    "Title": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
+          }
+        }
+      }
+    },
     "Tomorrow is already planned. Rest.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mañana ya está planificado. Descansa."
+          }
+        }
+      }
+    },
+    "Turn on in Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar en Ajustes"
           }
         }
       }
@@ -2327,6 +2747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valor"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión"
           }
         }
       }
@@ -2407,6 +2837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo que sigue funcionando"
+          }
+        }
+      }
+    },
+    "What you gave me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que me diste"
           }
         }
       }
