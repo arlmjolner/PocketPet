@@ -1,0 +1,60 @@
+name: Tests
+
+# Runs every package's Swift Testing suite on an iOS 27 simulator.
+# EvaluationTests need Apple Intelligence and skip themselves on the simulator.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [oriel]
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [OrielModel, OrielIntelligence, OrielActions]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick Xcode 27 and an iPhone simulator
+        run: |
+          set -e
+          app=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode.app 2>/dev/null | sort -rV | head -1)
+          sudo xcode-select -s "$app/Contents/Developer"
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          best=None
+          for runtime,devs in d.items():
+              if 'iOS' not in runtime: continue
+              ver=runtime.split('iOS-')[-1].replace('-','.')
+              for dev in devs:
+                  if dev['name'].startswith('iPhone') and (best is None or ver>best[0]):
+                      best=(ver,dev['udid'],dev['name'])
+          print(best[1]); print(best, file=sys.stderr)")
+          echo "SIM=$udid" >> $GITHUB_ENV
+
+      - name: Test ${{ matrix.package }}
+        working-directory: Packages/${{ matrix.package }}
+        run: |
+          set +e
+          scheme=$(xcodebuild -list 2>/dev/null | awk '/Schemes:/{f=1;next} f&&NF{gsub(/^ +/,"");print}' | grep -x "${{ matrix.package }}-Package" || echo "${{ matrix.package }}")
+          xcodebuild test -scheme "$scheme" -destination "id=$SIM" -skipMacroValidation > test.log 2>&1
+          status=$?
+          echo "---- compile errors ----"
+          grep -E "^/.*: error: " test.log | sed 's#.*/Packages/##' | sort -u | head -60
+          echo "---- failed tests ----"
+          grep -E "✘|recorded an issue|failed after" test.log | sed 's#/Users/runner/work/[^ ]*/Packages/##' | head -120
+          echo "---- summary ----"
+          grep -E "Test run with .* (passed|failed)|✔ Test run|\*\* TEST (SUCCEEDED|FAILED) \*\*" test.log | tail -5
+          exit $status
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-log-${{ matrix.package }}
+          path: Packages/${{ matrix.package }}/test.log
