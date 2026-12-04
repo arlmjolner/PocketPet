@@ -35,6 +35,13 @@ struct IntentionDetailView: View {
                     .font(.orielBodyStrong)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .padding(.top, 32)
+                    // Attached to the button so the question appears next to it, not over the title.
+                    .confirmationDialog("Delete this?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: delete)
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("Its plan goes too. Things already added to Calendar or Reminders stay there.")
+                    }
             }
             .padding(.horizontal, OrielSpace.margin)
             .padding(.bottom, 32)
@@ -58,16 +65,6 @@ struct IntentionDetailView: View {
             Button("Done") { save() }
         }
         .sheet(isPresented: $editingDate) { dateSheet }
-        .confirmationDialog("Delete this?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) {
-                if let item = intention.givenItem { context.delete(item) }
-                context.delete(intention)
-                save()
-                dismiss()
-            }
-        } message: {
-            Text("Its plan goes too. Things already added to Calendar or Reminders stay there.")
-        }
     }
 
     // MARK: Header
@@ -254,6 +251,14 @@ struct IntentionDetailView: View {
             Text(text).font(.orielBody).foregroundStyle(Color.orielInkSecondary)
                 .textSelection(.enabled)
         }
+    }
+
+    private func delete() {
+        if let item = intention.givenItem { context.delete(item) }
+        context.delete(intention)
+        try? context.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        dismiss()
     }
 
     private func save() {

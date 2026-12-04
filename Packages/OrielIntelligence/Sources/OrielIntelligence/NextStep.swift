@@ -11,13 +11,15 @@ public struct NextStep: Identifiable {
 }
 
 /// Picks the next step. Plain rules, no model: predictable, testable, instant.
-/// 1. Leave out archived items, events, finished plans and steps skipped until later.
+/// 1. Leave out archived items, events without a plan or already past, finished plans
+///    and steps skipped until later. (An exam with a study plan counts: seen on device,
+///    Now was empty while "Examen antropologia" had three steps.)
 /// 2. Rank by due date: overdue first, then soonest. Undated items come last, oldest first.
 /// 3. Inside an intention, the first undone step in order.
 public enum NextStepEngine {
     public static func ranked(_ intentions: [Intention], now: Date = .now, calendar: Calendar = .current) -> [NextStep] {
         intentions
-            .filter { !$0.archived && $0.kind != .event }
+            .filter { !$0.archived }
             .compactMap { candidate(for: $0, now: now, calendar: calendar) }
             .sorted { a, b in
                 switch (a.intention.dueDate, b.intention.dueDate) {
@@ -34,7 +36,7 @@ public enum NextStepEngine {
     }
 
     /// Events and dated items in the next `days` days, for the "Coming up" list.
-    public static func comingUp(_ intentions: [Intention], now: Date = .now, days: Int = 7, calendar: Calendar = .current) -> [Intention] {
+    public static func comingUp(_ intentions: [Intention], now: Date = .now, days: Int = 14, calendar: Calendar = .current) -> [Intention] {
         let end = calendar.date(byAdding: .day, value: days, to: now) ?? now
         return intentions
             .filter { !$0.archived }
@@ -45,6 +47,11 @@ public enum NextStepEngine {
     static func candidate(for intention: Intention, now: Date, calendar: Calendar) -> NextStep? {
         let steps = (intention.steps ?? []).sorted { $0.order < $1.order }
         let reason = reason(for: intention.dueDate, now: now, calendar: calendar)
+
+        if intention.kind == .event {
+            guard !steps.isEmpty else { return nil }
+            if let due = intention.dueDate, due < calendar.startOfDay(for: now) { return nil }
+        }
 
         if steps.isEmpty {
             // Ideas and notes without a plan don't compete for Now.

@@ -17,6 +17,7 @@ public final class AskService {
     Always search with the searchThings tool before answering. Answer only from what the tool returns.
     For questions about time ("this week", "this month", "tomorrow"), leave the query empty and set withinDays.
     For questions about a subject ("my essay", "the exam"), put the subject words in the query.
+    Say dates the way the tool writes them, like "Monday 14 December", never as numbers.
     If nothing matches, say you couldn't find it. Answer in one to three short sentences, in the question's language.
     """
 
@@ -132,7 +133,10 @@ struct SearchThingsTool: Tool {
         if let due = i.dueDate {
             let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: now),
                                                        to: Calendar.current.startOfDay(for: due)).day ?? 0
-            parts.append("due \(due.formatted(.iso8601.year().month().day())) (in \(days) days)")
+            // Written the way people say it, so answers don't read "2026-12-14".
+            let spoken = due.formatted(.dateTime.weekday(.wide).day().month(.wide))
+            let when = days == 0 ? "today" : days == 1 ? "tomorrow" : days < 0 ? "\(-days) days ago" : "in \(days) days"
+            parts.append("due \(spoken) (\(when))")
         }
         for (k, v) in i.fields.sorted(by: { $0.key < $1.key }) { parts.append("\(k) \(v)") }
         let steps = i.steps ?? []

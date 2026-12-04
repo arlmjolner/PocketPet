@@ -44,6 +44,12 @@ struct AskView: View {
             }
         }
         .safeAreaInset(edge: .bottom) { inputBar }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { fieldFocused = false }
+            }
+        }
     }
 
     private var header: some View {
@@ -126,6 +132,7 @@ struct AskView: View {
         let q = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty, !asking, ai.state.isAvailable else { return }
         question = ""
+        fieldFocused = false
         exchanges.append(Exchange(question: q))
         let index = exchanges.count - 1
         let service = self.service ?? AskService(container: context.container)

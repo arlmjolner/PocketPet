@@ -153,12 +153,21 @@ struct NowView: View {
 
     // MARK: Empty and coming up
 
-    private var empty: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Nothing waiting").font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
-            Text("Give me something and I’ll find the first step.")
-                .font(.orielHeadline(30)).padding(.top, 6)
-            Button("Give something", action: onGive).buttonStyle(.orielPrimary).padding(.top, 24)
+    @ViewBuilder private var empty: some View {
+        if upcoming.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Nothing waiting").font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
+                Text("Give me something and I’ll find the first step.")
+                    .font(.orielHeadline(30)).padding(.top, 6)
+                Button("Give something", action: onGive).buttonStyle(.orielPrimary).padding(.top, 24)
+            }
+        } else {
+            // Things are coming, just nothing to do right now: say that, not "give me something".
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Nothing to do right now").font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
+                Text("You’re clear. Here’s what’s coming.")
+                    .font(.orielHeadline(30)).padding(.top, 6)
+            }
         }
     }
 

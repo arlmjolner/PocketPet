@@ -58,6 +58,11 @@ struct NextStepTests {
         #expect(NextStepEngine.next([event, archived, finished, note], now: now) == nil)
     }
 
+    @Test func anEventWithAStudyPlanShows() {
+        let exam = intention("Examen antropologia", .event, dueInDays: 10, steps: ["Organize study materials"])
+        #expect(NextStepEngine.next([exam], now: now)?.step?.title == "Organize study materials")
+    }
+
     @Test func aBillWithoutAPlanStillShows() {
         let bill = intention("Electricity", .bill, dueInDays: 0)
         let next = NextStepEngine.next([bill], now: now)

@@ -1731,6 +1731,16 @@
         }
       }
     },
+    "Nothing to do right now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que hacer ahora"
+          }
+        }
+      }
+    },
     "Nothing waiting": {
       "localizations": {
         "es": {
@@ -3137,6 +3147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu ventana, tu cielo"
+          }
+        }
+      }
+    },
+    "You’re clear. Here’s what’s coming.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás libre. Esto es lo que viene."
           }
         }
       }
