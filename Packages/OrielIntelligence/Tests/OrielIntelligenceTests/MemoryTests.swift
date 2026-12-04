@@ -6,10 +6,11 @@ import Testing
 
 @MainActor
 struct MemoryTests {
+    let container: ModelContainer
     let context: ModelContext
 
     init() throws {
-        context = try OrielStore.makeContainer(.inMemory).mainContext
+        container = try OrielStore.makeContainer(.inMemory); context = container.mainContext
     }
 
     /// An intention that reached Confirm, with the reminder suggestion kept or dropped.

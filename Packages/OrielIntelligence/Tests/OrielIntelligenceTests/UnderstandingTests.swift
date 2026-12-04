@@ -35,10 +35,11 @@ private func essayReading(date: String = "2026-12-18") -> ItemReading {
 
 @MainActor
 struct UnderstandingServiceTests {
+    let container: ModelContainer
     let context: ModelContext
 
     init() throws {
-        context = try OrielStore.makeContainer(.inMemory).mainContext
+        container = try OrielStore.makeContainer(.inMemory); context = container.mainContext
     }
 
     private func queuedItem(_ text: String) throws -> GivenItem {

@@ -6,8 +6,9 @@ import Testing
 @Suite("Use cases: giving and keeping things")
 @MainActor
 struct ModelUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     @Test("Every way of giving is kept", arguments: GivenSource.allCases)
     func sources(_ source: GivenSource) throws {

@@ -9,10 +9,11 @@ import Testing
 @Suite("Use cases: understanding what you give")
 @MainActor
 struct UnderstandingUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
     let today = ISO8601DateFormatter().date(from: "2026-12-04T10:00:00Z")!
 
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     private func understand(_ text: String, _ reading: ItemReading) async throws -> (GivenItem, Intention) {
         let item = try GiveService(context: context).give(.init(text: text))

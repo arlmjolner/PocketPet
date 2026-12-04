@@ -31,11 +31,12 @@ struct FailingPlanner: Planner {
 
 @MainActor
 struct ActionServiceTests {
+    let container: ModelContainer
     let context: ModelContext
     let writer = FakeWriter()
 
     init() throws {
-        context = try OrielStore.makeContainer(.inMemory).mainContext
+        container = try OrielStore.makeContainer(.inMemory); context = container.mainContext
     }
 
     private func essay(withDate: Bool = true, suggestions: [String] = ["addToCalendar", "addReminder", "makePlan"]) -> Intention {

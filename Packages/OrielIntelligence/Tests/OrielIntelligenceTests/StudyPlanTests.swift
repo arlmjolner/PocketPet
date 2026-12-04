@@ -53,8 +53,9 @@ struct StudySchedulerTests {
 
 @MainActor
 struct StudyPlanTests {
+    let container: ModelContainer
     let context: ModelContext
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     @Test func examsAreRecognised() {
         let exam = Intention(kind: .event, title: "Examen antropologia")

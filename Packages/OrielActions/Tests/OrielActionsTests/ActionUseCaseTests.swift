@@ -9,10 +9,11 @@ import Testing
 @Suite("Use cases: Calendar, Reminders and undo")
 @MainActor
 struct ActionUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
     let writer = FakeWriter()
 
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     private var service: ActionService {
         ActionService(context: context, writer: writer, plans: PlanService(context: context, planner: FailingPlanner()))

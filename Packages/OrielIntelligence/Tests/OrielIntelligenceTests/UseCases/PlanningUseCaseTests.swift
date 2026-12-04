@@ -9,10 +9,11 @@ import Testing
 @Suite("Use cases: the next step on Now")
 @MainActor
 struct NowUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
     let now = Date()
 
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     @discardableResult
     private func thing(_ title: String, _ kind: IntentionKind = .assignment, inDays: Int?, steps: [String] = []) -> Intention {
@@ -174,8 +175,9 @@ struct SchedulingUseCaseTests {
 @Suite("Use cases: making a study plan")
 @MainActor
 struct PlanUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     /// Records the request and returns fixed steps, in a deliberately wrong phase order.
     final class RecordingPlanner: Planner, @unchecked Sendable {
@@ -302,8 +304,9 @@ struct PlanUseCaseTests {
 @Suite("Use cases: learning your habits")
 @MainActor
 struct HabitUseCaseTests {
+    let container: ModelContainer
     let context: ModelContext
-    init() throws { context = try OrielStore.makeContainer(.inMemory).mainContext }
+    init() throws { container = try OrielStore.makeContainer(.inMemory); context = container.mainContext }
 
     private func doneSteps(atHours hours: [Int], focused: Int = 0, phase: String = "") {
         for (n, h) in hours.enumerated() {

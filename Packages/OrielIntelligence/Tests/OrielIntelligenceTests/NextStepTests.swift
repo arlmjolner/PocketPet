@@ -6,11 +6,12 @@ import Testing
 
 @MainActor
 struct NextStepTests {
+    let container: ModelContainer
     let context: ModelContext
     let now = ISO8601DateFormatter().date(from: "2026-12-04T10:00:00Z")!
 
     init() throws {
-        context = try OrielStore.makeContainer(.inMemory).mainContext
+        container = try OrielStore.makeContainer(.inMemory); context = container.mainContext
     }
 
     private func intention(_ title: String, _ kind: IntentionKind = .assignment, dueInDays: Int?, steps: [String] = []) -> Intention {
