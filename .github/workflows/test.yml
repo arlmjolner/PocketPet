@@ -43,8 +43,29 @@ jobs:
         run: |
           set +e
           scheme=$(xcodebuild -list 2>/dev/null | awk '/Schemes:/{f=1;next} f&&NF{gsub(/^ +/,"");print}' | grep -x "${{ matrix.package }}-Package" || echo "${{ matrix.package }}")
-          xcodebuild test -scheme "$scheme" -destination "id=$SIM" -skipMacroValidation > test.log 2>&1
+          xcodebuild test -scheme "$scheme" -destination "id=$SIM" -skipMacroValidation \
+            -parallel-testing-enabled NO -resultBundlePath result.xcresult > test.log 2>&1
           status=$?
+          echo "---- crashes and hangs ----"
+          grep -E "Fatal error|fatalError|crash|Crash|unexpected exit|Restarting|timed out|hang|SIGABRT|EXC_" test.log | grep -v IDESchemeAction | head -20
+          echo "---- results (xcresult) ----"
+          xcrun xcresulttool get test-results tests --path result.xcresult --compact 2>/dev/null | python3 -c "
+          import json,sys
+          try: data=json.load(sys.stdin)
+          except Exception as e: print('no xcresult', e); sys.exit()
+          counts={}
+          def walk(n, path=''):
+              kind=n.get('nodeType'); name=n.get('name','')
+              if kind=='Test Case':
+                  r=n.get('result'); counts[r]=counts.get(r,0)+1
+                  if r not in ('Passed','Skipped','Expected Failure'):
+                      print(f'{r}: {path}{name}')
+                      for c in n.get('children',[]):
+                          if c.get('nodeType') in ('Failure Message','Runtime Warning'): print('    ', c.get('name','')[:300])
+              for c in n.get('children',[]): walk(c, path + (name+' > ' if kind in ('Test Suite',) else ''))
+          for t in data.get('testNodes',[]): walk(t)
+          print('totals:', counts)
+          "
           echo "---- errors ----"
           grep -E "error:|Testing failed|is not currently configured" test.log | sed 's#.*/Packages/##' | sort -u | head -60
           if [ $status -ne 0 ] && ! grep -qE "✘|recorded an issue" test.log; then echo "---- end of log ----"; tail -40 test.log; fi

@@ -98,6 +98,7 @@ struct ActionServiceTests {
         for record in outcome.done { try await service.undo(record) }
         #expect(writer.removed == ["e0"])
         #expect((intention.steps ?? []).isEmpty)
-        #expect(outcome.done.allSatisfy(\.undone))
+        let allUndone = outcome.done.allSatisfy(\.undone)
+        #expect(allUndone)
     }
 }
