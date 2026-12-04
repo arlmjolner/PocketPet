@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import FoundationModels
 import SwiftData
 import OrielModel
@@ -18,6 +19,8 @@ public final class AskService {
     For questions about time ("this week", "this month", "tomorrow"), leave the query empty and set withinDays.
     For questions about a subject ("my essay", "the exam"), put the subject words in the query.
     Say dates the way the tool writes them, like "Monday 14 December", never as numbers.
+    The question may contain typos. Work out what was meant and always write correctly spelled words.
+    Never copy a misspelled word from the question.
     If nothing matches, say you couldn't find it. Answer in one to three short sentences, in the question's language.
     """
 
@@ -33,7 +36,7 @@ public final class AskService {
                 do {
                     let session = self.session ?? self.newSession()
                     self.session = session
-                    let prompt = "Today is \(self.now().formatted(.iso8601.year().month().day())).\nQuestion: \(question)"
+                    let prompt = "Today is \(self.now().formatted(.iso8601.year().month().day())).\nQuestion: \(Self.correctingTypos(question))"
                     for try await snapshot in session.streamResponse(to: prompt) {
                         continuation.yield(snapshot.content)
                     }
@@ -51,6 +54,29 @@ public final class AskService {
     }
 
     public func reset() { session = nil }
+
+    /// Fixes obvious misspellings with the system spell checker (seen on device: "When is my
+    /// nect exam" came back as "Your nect exam is…"). Only replaces a word when the checker
+    /// is confident: one guess, or the first guess for a short word.
+    static func correctingTypos(_ text: String) -> String {
+        let checker = UITextChecker()
+        let language = Locale.preferredLanguages.first.map { String($0.prefix(2)) } == "es" ? "es" : "en"
+        var result = text
+        var offset = 0
+        let ns = text as NSString
+        while offset < ns.length {
+            let range = checker.rangeOfMisspelledWord(in: text, range: NSRange(location: 0, length: ns.length),
+                                                      startingAt: offset, wrap: false, language: language)
+            guard range.location != NSNotFound else { break }
+            let word = ns.substring(with: range)
+            if let guess = checker.guesses(forWordRange: range, in: text, language: language)?.first,
+               word.count >= 3 {
+                result = result.replacingOccurrences(of: word, with: guess)
+            }
+            offset = range.location + range.length
+        }
+        return result
+    }
 
     private func newSession() -> LanguageModelSession {
         LanguageModelSession(tools: [SearchThingsTool(container: container, now: now())],
