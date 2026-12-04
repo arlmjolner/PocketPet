@@ -45,8 +45,9 @@ jobs:
           scheme=$(xcodebuild -list 2>/dev/null | awk '/Schemes:/{f=1;next} f&&NF{gsub(/^ +/,"");print}' | grep -x "${{ matrix.package }}-Package" || echo "${{ matrix.package }}")
           xcodebuild test -scheme "$scheme" -destination "id=$SIM" -skipMacroValidation > test.log 2>&1
           status=$?
-          echo "---- compile errors ----"
-          grep -E "^/.*: error: " test.log | sed 's#.*/Packages/##' | sort -u | head -60
+          echo "---- errors ----"
+          grep -E "error:|Testing failed|is not currently configured" test.log | sed 's#.*/Packages/##' | sort -u | head -60
+          if [ $status -ne 0 ] && ! grep -qE "✘|recorded an issue" test.log; then echo "---- end of log ----"; tail -40 test.log; fi
           echo "---- failed tests ----"
           grep -E "✘|recorded an issue|failed after" test.log | sed 's#/Users/runner/work/[^ ]*/Packages/##' | head -120
           echo "---- summary ----"
