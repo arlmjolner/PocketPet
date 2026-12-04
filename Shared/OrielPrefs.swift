@@ -3,7 +3,7 @@ import OrielDesign
 
 /// Small settings shared by the app and the widget (App Group defaults). In both targets.
 enum OrielPrefs {
-    static let suite = UserDefaults(suiteName: "group.app.oriel") ?? .standard
+    nonisolated(unsafe) static let suite = UserDefaults(suiteName: "group.app.oriel") ?? .standard
 
     enum Key {
         static let onboarded = "onboarded"
