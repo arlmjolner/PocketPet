@@ -2,7 +2,7 @@
   "expo": {
     "name": "PocketPet",
     "slug": "pocketpet",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "ios": {
       "bundleIdentifier": "com.pocketpet.prototype",
       "supportsTablet": false,
@@ -11,7 +11,8 @@
         "NSCalendarsUsageDescription": "Show upcoming commitments and save the calendar events you approve.",
         "NSRemindersUsageDescription": "PocketPet does not use Reminders.",
         "NSRemindersFullAccessUsageDescription": "PocketPet does not use Reminders."
-      }
+      },
+      "buildNumber": "2"
     },
     "plugins": [
       "expo-sqlite"

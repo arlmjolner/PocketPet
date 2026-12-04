@@ -33,10 +33,10 @@ jobs:
           mkdir -p Payload
           cp -R "$RUNNER_TEMP/pocketpet-build/Build/Products/Release-iphoneos/PocketPet.app" Payload/
           test -f Payload/PocketPet.app/main.jsbundle
-          ditto -c -k --keepParent Payload PocketPet.ipa
+          ditto -c -k --keepParent Payload PocketPet-0.2.0.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: PocketPet-unsigned
-          path: PocketPet.ipa
+          name: PocketPet-0.2.0-iPhone
+          path: PocketPet-0.2.0.ipa
           retention-days: 7
           if-no-files-found: error

@@ -4,6 +4,8 @@ PocketPet helps turn a note into a next action, prepare for upcoming commitments
 
 ## What changed
 
+- PocketPet 0.2.0 introduces the dark Today, Plan, and Goals navigation. Today prioritizes one linked task before the next meeting. Settings shows the version and build number. Capture and calendar confirmation have dedicated screens, including an editable proposal title, visible source and a manual save option.
+
 - Before your next timed meeting, choose one existing open task to link. PocketPet shows that task above the rest of Today and can draft an editable message with local AI, or open a manual template if inference is unavailable. Share opens the iOS share sheet. A rescheduled occurrence needs to be linked again to avoid automatically associating the wrong recurring meeting.
 
 - Captured text produces up to three structured action drafts with verbatim source excerpts. An allowlist accepts only task and calendar proposals. Calendar drafts require both exact timestamps in the cited excerpt, with seconds and explicit offsets. Other timing becomes a task draft. The quoted text and dates are checked mechanically. The user still reviews whether the proposed action follows from the source.
