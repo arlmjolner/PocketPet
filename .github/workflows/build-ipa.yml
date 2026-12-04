@@ -1,12 +1,13 @@
 name: Build IPA for AltServer
 
 # Builds an unsigned Oriel.ipa that AltServer/AltStore re-signs with your Apple ID.
-# Run it from the Actions tab ("Run workflow"), or push a tag like v0.1.0 to also
-# attach the .ipa to a GitHub Release.
+# Runs on every push to the oriel branch. Download Oriel-ipa from the run's
+# Artifacts. A tag like v0.1.0 also attaches the .ipa to a GitHub Release.
 
 on:
   workflow_dispatch:
   push:
+    branches: [oriel]
     tags: ["v*"]
 
 permissions:
