@@ -26,7 +26,7 @@ public enum NextStepEngine {
                 let aNow = plannedByToday(a.step, now: now, calendar: calendar)
                 let bNow = plannedByToday(b.step, now: now, calendar: calendar)
                 if aNow != bNow { return aNow }
-                switch (a.intention.dueDate, b.intention.dueDate) {
+                return switch (a.intention.dueDate, b.intention.dueDate) {
                 case let (x?, y?): x < y
                 case (.some, nil): true
                 case (nil, .some): false
