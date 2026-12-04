@@ -159,7 +159,7 @@ public final class UnderstandingService {
     /// Which suggestions make sense, whatever the model proposed (seen on device:
     /// "Add note to calendar" for "Hola"). Calendar needs a date; notes get nothing
     /// unless dated; one suggestion per kind.
-    static func allowedActions(kind: IntentionKind, hasDate: Bool) -> Set<String> {
+    nonisolated static func allowedActions(kind: IntentionKind, hasDate: Bool) -> Set<String> {
         switch kind {
         case .note: hasDate ? ["addReminder"] : []
         case .idea: ["makePlan"]

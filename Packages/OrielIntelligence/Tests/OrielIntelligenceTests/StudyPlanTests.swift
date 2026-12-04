@@ -24,8 +24,10 @@ struct StudySchedulerTests {
         let placed = times.compactMap { $0 }
         #expect(placed.count == 6)
         // Never on exam day, and no day gets more than one 45-minute step at 60 min/day.
-        #expect(placed.allSatisfy { calendar.startOfDay(for: $0) < calendar.startOfDay(for: exam) })
-        #expect(Set(placed.map { calendar.startOfDay(for: $0) }).count == 6)
+        let check3 = placed.allSatisfy { calendar.startOfDay(for: $0) < calendar.startOfDay(for: exam) }
+        #expect(check3)
+        let check4 = Set(placed.map { calendar.startOfDay(for: $0) }).count == 6
+        #expect(check4)
         // In order.
         #expect(placed == placed.sorted())
     }
@@ -70,8 +72,10 @@ struct StudyPlanTests {
                                   details: [:], brief: brief, stepCount: 8, sessionMinutes: 30, notes: [])
         let steps = try await TemplatePlanner().plan(request)
         #expect(steps.prefix(3).map(\.title) == ["Study kinship", "Study rituals", "Study fieldwork"])
-        #expect(steps.contains { $0.title.contains("past exam") })
-        #expect(steps.contains { $0.title.contains("flashcards") })
+        let check5 = steps.contains { $0.title.contains("past exam") }
+        #expect(check5)
+        let check6 = steps.contains { $0.title.contains("flashcards") }
+        #expect(check6)
     }
 
     @Test func learnsEveningStudyAndSessionLength() throws {

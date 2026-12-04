@@ -56,12 +56,14 @@ struct ActionServiceTests {
         #expect(drafts.map(\.kind) == [.calendarEvent, .reminder, .plan])
         #expect(drafts[0].title == "Due: Social capital essay")
         #expect(drafts[0].allDay)
-        #expect(drafts.allSatisfy { $0.blocker == nil })
+        let check1 = drafts.allSatisfy { $0.blocker == nil }
+        #expect(check1)
     }
 
     @Test func calendarNeedsADate() {
         let drafts = ActionService.drafts(for: essay(withDate: false))
-        #expect(drafts.first { $0.kind == .calendarEvent }?.blocker != nil)
+        let check2 = drafts.first { $0.kind == .calendarEvent }?.blocker != nil
+        #expect(check2)
     }
 
     @Test func uncheckedSuggestionsAreLeftOut() {
