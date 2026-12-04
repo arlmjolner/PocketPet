@@ -76,7 +76,7 @@ jobs:
 
       - name: Build for iPhone (unsigned)
         run: |
-          set -o pipefail
+          set +e
           xcodebuild build \
             -project Oriel.xcodeproj \
             -scheme Oriel \
@@ -87,8 +87,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            | tee build.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" || true
-          test -d build/Build/Products/Release-iphoneos/Oriel.app
+            > build.log 2>&1
+          status=$?
+          echo "---- errors ----"
+          grep -E "^/.*: error: " build.log | sort -u | head -80
+          grep -E "\*\* BUILD (SUCCEEDED|FAILED) \*\*" build.log
+          exit $status
 
       - name: Upload build log
         if: always()

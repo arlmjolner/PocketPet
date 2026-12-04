@@ -29,7 +29,7 @@ public final class UnderstandingService {
     }
 
     /// Live reading for the Understand screen.
-    public func stream(for item: GivenItem) -> AsyncThrowingStream<ItemReading.PartiallyGenerated, Error> {
+    public func stream(for item: GivenItem) -> AsyncThrowingStream<ReadingEvent, Error> {
         item.status = .understanding
         return reader.read(Self.input(for: item), today: now())
     }
@@ -39,15 +39,15 @@ public final class UnderstandingService {
     @discardableResult
     public func understand(_ item: GivenItem,
                            onPartial: (ItemReading.PartiallyGenerated) -> Void) async throws -> Intention {
-        var last: ItemReading.PartiallyGenerated?
+        var finished: ItemReading?
         do {
-            for try await partial in stream(for: item) {
-                last = partial
-                onPartial(partial)
+            for try await event in stream(for: item) {
+                switch event {
+                case .partial(let snapshot): onPartial(snapshot)
+                case .complete(let reading): finished = reading
+                }
             }
-            guard let last else { throw ReadingFailure.other }
-            // A finished stream's last snapshot holds every field; convert it to the full type.
-            let reading = try ItemReading(last.generatedContent)
+            guard let reading = finished else { throw ReadingFailure.other("The reading ended without a result") }
             let intention = apply(reading, to: item)
             try? context.save()
             return intention

@@ -8,8 +8,13 @@ import Testing
 struct FakeReader: ReadingSource {
     var result: Result<ItemReading, ReadingFailure>
 
-    func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ItemReading.PartiallyGenerated, Error> {
-        AsyncThrowingStream { $0.finish() }
+    func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ReadingEvent, Error> {
+        AsyncThrowingStream { continuation in
+            switch result {
+            case .success(let reading): continuation.yield(.complete(reading)); continuation.finish()
+            case .failure(let error): continuation.finish(throwing: error)
+            }
+        }
     }
 
     func readFully(_ input: ReadingInput, today: Date) async throws -> ItemReading {

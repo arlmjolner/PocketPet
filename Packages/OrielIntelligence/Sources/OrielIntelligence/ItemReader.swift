@@ -17,6 +17,12 @@ public struct ReadingInput: Sendable {
 }
 
 /// Why reading couldn't produce a card. Each maps to a row in UX spec section 8.
+/// What a live reading sends: snapshots while the model writes, then the finished reading.
+public enum ReadingEvent: Sendable {
+    case partial(ItemReading.PartiallyGenerated)
+    case complete(ItemReading)
+}
+
 public enum ReadingFailure: Error, Equatable, Sendable {
     /// Guardrails blocked it: save as a plain note.
     case blocked
@@ -34,7 +40,7 @@ public enum ReadingFailure: Error, Equatable, Sendable {
 /// Anything that can read an item. The real one is on-device; tests use a fake.
 public protocol ReadingSource: Sendable {
     /// Streams partial readings so the Understand screen fills in field by field.
-    func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ItemReading.PartiallyGenerated, Error>
+    func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ReadingEvent, Error>
     /// One complete reading, for background processing and the evaluation set.
     func readFully(_ input: ReadingInput, today: Date) async throws -> ItemReading
 }
@@ -57,7 +63,7 @@ public struct OnDeviceReader: ReadingSource {
     static let itemBudgetShare = 0.55
     static let maxImages = 2
 
-    public func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ItemReading.PartiallyGenerated, Error> {
+    public func read(_ input: ReadingInput, today: Date) -> AsyncThrowingStream<ReadingEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
@@ -69,8 +75,11 @@ public struct OnDeviceReader: ReadingSource {
                         if prepared.images.count > 1 { Attachment(prepared.images[1]) }
                     }
                     for try await snapshot in stream {
-                        continuation.yield(snapshot.content)
+                        continuation.yield(.partial(snapshot.content))
                     }
+                    // collect() returns the finished response of a stream already read through.
+                    let response = try await stream.collect()
+                    continuation.yield(.complete(response.content))
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: Self.map(error))
