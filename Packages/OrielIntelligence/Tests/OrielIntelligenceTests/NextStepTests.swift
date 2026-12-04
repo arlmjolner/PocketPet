@@ -80,7 +80,7 @@ struct NextStepTests {
 }
 
 private struct AlwaysFails: Planner {
-    func plan(title: String, kind: IntentionKind, due: Date?, details: [String: String], today: Date) async throws -> [PlannedStep] {
+    func plan(_ request: PlanRequest) async throws -> [PlannedStep] {
         throw ReadingFailure.unavailable
     }
 }

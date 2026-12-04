@@ -22,6 +22,10 @@ public enum NextStepEngine {
             .filter { !$0.archived }
             .compactMap { candidate(for: $0, now: now, calendar: calendar) }
             .sorted { a, b in
+                // A step planned for today (or an earlier day) comes before one planned later.
+                let aNow = plannedByToday(a.step, now: now, calendar: calendar)
+                let bNow = plannedByToday(b.step, now: now, calendar: calendar)
+                if aNow != bNow { return aNow }
                 switch (a.intention.dueDate, b.intention.dueDate) {
                 case let (x?, y?): x < y
                 case (.some, nil): true
@@ -61,10 +65,20 @@ public enum NextStepEngine {
         guard steps.contains(where: { $0.doneAt == nil }) else { return nil }
         let available = steps.first { $0.doneAt == nil && ($0.skippedUntil ?? .distantPast) <= now }
         guard let available else { return nil }
+        if let planned = available.scheduledFor, calendar.startOfDay(for: planned) > calendar.startOfDay(for: now) {
+            let day = planned.formatted(.dateTime.weekday(.wide))
+            return NextStep(intention: intention, step: available,
+                            reason: String(localized: "Planned for \(day). \(reason)"))
+        }
         return NextStep(intention: intention, step: available, reason: reason)
     }
 
-    static func reason(for due: Date?, now: Date, calendar: Calendar) -> String {
+    static func plannedByToday(_ step: Step?, now: Date, calendar: Calendar) -> Bool {
+        guard let planned = step?.scheduledFor else { return false }
+        return calendar.startOfDay(for: planned) <= calendar.startOfDay(for: now)
+    }
+
+    public static func reason(for due: Date?, now: Date, calendar: Calendar) -> String {
         guard let due else { return String(localized: "No date. Whenever you’re ready.") }
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: due)).day ?? 0
         return switch days {

@@ -6,6 +6,7 @@ import SwiftData
 import WidgetKit
 import OrielModel
 import OrielDesign
+import OrielIntelligence
 
 /// Runs one Focus session: the clock, the Live Activity and the end notification.
 /// One per app; Now, the Start intent and deep links all use it.
@@ -69,12 +70,19 @@ final class FocusController {
 
     /// Ends the session. `stepDone` marks the step done in the store.
     func finish(stepDone: Bool, context: ModelContext) async {
-        if stepDone, let id = session?.stepID {
+        if let session {
+            let id = session.stepID
             let descriptor = FetchDescriptor<Step>(predicate: #Predicate { $0.id == id })
             if let step = try? context.fetch(descriptor).first {
-                step.doneAt = .now
-                if let intention = step.intention, intention.progress >= 1 { intention.archived = true }
+                // Minutes actually focused teach Oriel how long your sessions really are.
+                let spent = Int((session.clock.duration - session.clock.remaining(at: .now)) / 60)
+                step.focusedMinutes += max(0, spent)
+                if stepDone {
+                    step.doneAt = .now
+                    if let intention = step.intention, intention.progress >= 1 { intention.archived = true }
+                }
                 try? context.save()
+                MemoryService(context: context).learnStudyHabits()
                 WidgetCenter.shared.reloadAllTimelines()
             }
         }

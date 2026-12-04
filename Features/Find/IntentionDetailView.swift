@@ -19,6 +19,8 @@ struct IntentionDetailView: View {
     @State private var editingDate = false
     @State private var confirmDelete = false
     @State private var confirming = false
+    @State private var showSetup = false
+    @State private var sessionsMessage: String?
 
     private var steps: [Step] { (intention.steps ?? []).sorted { $0.order < $1.order } }
     private var actions: [ActionRecord] { (intention.actions ?? []).filter { !$0.undone }.sorted { $0.createdAt < $1.createdAt } }
@@ -65,6 +67,7 @@ struct IntentionDetailView: View {
             Button("Done") { save() }
         }
         .sheet(isPresented: $editingDate) { dateSheet }
+        .sheet(isPresented: $showSetup) { PlanSetupView(intention: intention) }
     }
 
     // MARK: Header
@@ -169,9 +172,7 @@ struct IntentionDetailView: View {
             .padding(.bottom, 10)
             if steps.isEmpty {
                 Text("No steps yet.").font(.orielBody).foregroundStyle(Color.orielInkSecondary)
-                Button(planning ? String(localized: "Planning…") : String(localized: "Make a plan")) {
-                    Task { planning = true; await PlanService(context: context).makePlan(for: intention); planning = false; save() }
-                }
+                Button(planning ? String(localized: "Planning…") : String(localized: "Make a plan")) { makePlan() }
                 .buttonStyle(.orielPrimary).disabled(planning).padding(.top, 14)
                 if !intention.suggestions.isEmpty {
                     Button("Add to Calendar or Reminders") { confirming = true }
@@ -195,7 +196,7 @@ struct IntentionDetailView: View {
                             Text(step.title).font(.orielBody)
                                 .strikethrough(step.doneAt != nil)
                                 .foregroundStyle(step.doneAt == nil ? Color.orielInk : Color.orielInkSecondary)
-                            Text("\(step.minutes) min").font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
+                            Text(stepMeta(step)).font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
                         }
                         Spacer()
                         if step.doneAt == nil {
@@ -212,9 +213,21 @@ struct IntentionDetailView: View {
                     if step.id != steps.last?.id { Divider().overlay(Color.orielRule) }
                 }
                 GroupRule()
-                Button("Make a new plan") {
-                    Task { planning = true; await PlanService(context: context).makePlan(for: intention); planning = false; save() }
+                if steps.contains(where: { $0.doneAt == nil && $0.scheduledFor != nil }) {
+                    Button("Put these sessions in my calendar") {
+                        Task {
+                            let added = await ActionService(context: context).addStudySessions(for: intention)
+                            sessionsMessage = added > 0
+                                ? String(localized: "Added \(added) sessions to Calendar. You can undo below.")
+                                : String(localized: "Oriel can’t add to Calendar. You can allow it in Settings.")
+                        }
+                    }
+                    .buttonStyle(.orielPrimary).padding(.top, 16)
+                    if let sessionsMessage {
+                        Text(sessionsMessage).font(.orielCaption).foregroundStyle(Color.orielInkSecondary).padding(.top, 6)
+                    }
                 }
+                Button(intention.wantsStudyPlan ? String(localized: "Change answers and plan again") : String(localized: "Make a new plan")) { makePlan() }
                 .font(.orielCaption).foregroundStyle(Color.orielInk).frame(minHeight: 44)
                 .disabled(planning)
             }
@@ -250,6 +263,22 @@ struct IntentionDetailView: View {
             Text("What you gave me").font(.orielBodyStrong)
             Text(text).font(.orielBody).foregroundStyle(Color.orielInkSecondary)
                 .textSelection(.enabled)
+        }
+    }
+
+    /// "Tue 8 Dec, 18:30 · 45 min", or just the length when unscheduled.
+    private func stepMeta(_ step: Step) -> String {
+        let length = String(localized: "\(step.minutes) min")
+        guard let when = step.scheduledFor else { return length }
+        return when.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()) + ", " + length
+    }
+
+    /// Exams, assignments and deadlines get the questions first; the rest plan straight away.
+    private func makePlan() {
+        if intention.wantsStudyPlan {
+            showSetup = true
+        } else {
+            Task { planning = true; await PlanService(context: context).makePlan(for: intention); planning = false; save() }
         }
     }
 

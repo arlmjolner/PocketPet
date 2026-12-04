@@ -17,6 +17,7 @@ struct NowView: View {
     @State private var planning = false
     @State private var tick = Date.now
     @State private var showSettings = false
+    @State private var setupFor: Intention?
     @AppStorage(OrielPrefs.Key.companionName, store: OrielPrefs.suite) private var companionName = ""
 
     private var sky: SkyState { .current(at: tick) }
@@ -44,6 +45,7 @@ struct NowView: View {
             .padding(.trailing, 8)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(item: $setupFor) { intention in PlanSetupView(intention: intention) }
         .task {
             // Sky and "Due today" stay right if the app stays open.
             while !Task.isCancelled {
@@ -137,15 +139,21 @@ struct NowView: View {
             line = String(localized: "Done. One less thing.")
         }
         try? context.save()
+        MemoryService(context: context).learnStudyHabits()
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func skip(_ next: NextStep) {
-        withAnimation { next.step?.skippedUntil = .now.addingTimeInterval(4 * 3600) }
+        withAnimation {
+            next.step?.skippedUntil = .now.addingTimeInterval(4 * 3600)
+            next.step?.skipCount += 1
+        }
         try? context.save()
+        MemoryService(context: context).learnStudyHabits()
     }
 
     private func plan(_ intention: Intention) async {
+        if intention.wantsStudyPlan { setupFor = intention; return }
         planning = true
         await PlanService(context: context).makePlan(for: intention)
         planning = false
@@ -179,6 +187,13 @@ struct NowView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(item.title).font(.orielBody).lineLimit(1)
                     Spacer()
+                    if item.wantsStudyPlan && (item.steps ?? []).isEmpty {
+                        // An exam with no plan yet: one tap to the questions.
+                        Button("Plan") { setupFor = item }
+                            .font(.orielCaption).foregroundStyle(Color.orielInk)
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .overlay(Capsule().stroke(Color.orielInk, lineWidth: 1))
+                    }
                     Text(item.dueDate?.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)) ?? "")
                         .font(.orielCaption).foregroundStyle(Color.orielInkSecondary)
                 }

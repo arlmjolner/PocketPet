@@ -6,7 +6,7 @@ import OrielModel
 public protocol CalendarWriter: Sendable {
     /// Asks once, at the moment of the first write of that kind (UX spec: permissions in context).
     func requestAccess(for kind: ActionKind) async throws -> Bool
-    func addEvent(title: String, start: Date, allDay: Bool, notes: String?) async throws -> String
+    func addEvent(title: String, start: Date, allDay: Bool, notes: String?, minutes: Int) async throws -> String
     func addReminder(title: String, due: Date?, notes: String?) async throws -> String
     /// Removing something the person already deleted is not an error.
     func remove(_ kind: ActionKind, identifier: String) async throws
@@ -32,14 +32,14 @@ public final class EventKitWriter: CalendarWriter, @unchecked Sendable {
         }
     }
 
-    public func addEvent(title: String, start: Date, allDay: Bool, notes: String?) async throws -> String {
+    public func addEvent(title: String, start: Date, allDay: Bool, notes: String?, minutes: Int) async throws -> String {
         guard let calendar = store.defaultCalendarForNewEvents else { throw CalendarWriteError.noDefaultList }
         let event = EKEvent(eventStore: store)
         event.calendar = calendar
         event.title = title
         event.isAllDay = allDay
         event.startDate = start
-        event.endDate = allDay ? start : start.addingTimeInterval(60 * 60)
+        event.endDate = allDay ? start : start.addingTimeInterval(TimeInterval(minutes * 60))
         event.notes = notes
         try store.save(event, span: .thisEvent, commit: true)
         return event.eventIdentifier ?? event.calendarItemIdentifier
@@ -70,5 +70,30 @@ public final class EventKitWriter: CalendarWriter, @unchecked Sendable {
         case .plan:
             return
         }
+    }
+}
+
+// MARK: - Reading busy time
+
+/// Busy time from the person's calendars, so study sessions go into free time.
+public protocol CalendarReader: Sendable {
+    func busyIntervals(from start: Date, to end: Date) async -> [DateInterval]
+}
+
+public final class EventKitReader: CalendarReader, @unchecked Sendable {
+    private let store = EKEventStore()
+
+    public init() {}
+
+    /// Asks for Calendar access if it hasn't been asked yet. Empty when not allowed.
+    public func busyIntervals(from start: Date, to end: Date) async -> [DateInterval] {
+        if EKEventStore.authorizationStatus(for: .event) == .notDetermined {
+            _ = try? await store.requestFullAccessToEvents()
+        }
+        guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { return [] }
+        let predicate = store.predicateForEvents(withStart: start, end: end, calendars: nil)
+        return store.events(matching: predicate)
+            .filter { !$0.isAllDay && $0.availability != .free && $0.notes?.contains("Added by Oriel") != true }
+            .map { DateInterval(start: $0.startDate, end: max($0.startDate, $0.endDate)) }
     }
 }

@@ -81,7 +81,7 @@ public final class ActionService {
                 case .calendarEvent:
                     guard try await writer.requestAccess(for: .calendarEvent) else { throw CalendarWriteError.accessDenied(.calendarEvent) }
                     let start = draft.allDay ? Calendar.current.startOfDay(for: draft.date!) : draft.date!
-                    identifier = try await writer.addEvent(title: draft.title, start: start, allDay: draft.allDay, notes: notes)
+                    identifier = try await writer.addEvent(title: draft.title, start: start, allDay: draft.allDay, notes: notes, minutes: 60)
                 case .reminder:
                     guard try await writer.requestAccess(for: .reminder) else { throw CalendarWriteError.accessDenied(.reminder) }
                     identifier = try await writer.addReminder(title: draft.title, due: draft.date, notes: notes)
@@ -103,6 +103,31 @@ public final class ActionService {
         }
         try? context.save()
         return outcome
+    }
+
+    // MARK: Study sessions
+
+    /// Puts each scheduled, unfinished step in the calendar as a study block, each one
+    /// recorded for undo. Returns how many were added.
+    @discardableResult
+    public func addStudySessions(for intention: Intention) async -> Int {
+        guard (try? await writer.requestAccess(for: .calendarEvent)) == true else { return 0 }
+        let steps = (intention.steps ?? []).filter { $0.doneAt == nil && $0.scheduledFor != nil }
+        var added = 0
+        for step in steps {
+            guard let start = step.scheduledFor else { continue }
+            let title = String(localized: "Study: \(step.title)")
+            if let id = try? await writer.addEvent(title: title, start: start, allDay: false,
+                                                   notes: String(localized: "Added by Oriel") + "\n" + intention.title,
+                                                   minutes: step.minutes) {
+                let record = ActionRecord(kind: .calendarEvent, externalIdentifier: id)
+                context.insert(record)
+                record.intention = intention
+                added += 1
+            }
+        }
+        try? context.save()
+        return added
     }
 
     // MARK: Undo

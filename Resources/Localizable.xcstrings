@@ -71,6 +71,16 @@
         }
       }
     },
+    "%lld of your last %lld steps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de tus últimos %lld pasos"
+          }
+        }
+      }
+    },
     "%lld percent done": {
       "localizations": {
         "es": {
@@ -87,6 +97,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "20 min, para dentro de 14 días"
+          }
+        }
+      }
+    },
+    "A few questions so the plan fits": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unas preguntas para que el plan encaje"
           }
         }
       }
@@ -181,6 +201,16 @@
         }
       }
     },
+    "Add them and I’ll plan timed practice with them. Or just keep them handy.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añádelos y planificaré práctica cronometrada con ellos. O tenlos a mano."
+          }
+        }
+      }
+    },
     "Add to Calendar or Reminders": {
       "localizations": {
         "es": {
@@ -197,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadido"
+          }
+        }
+      }
+    },
+    "Added %lld sessions to Calendar. You can undo below.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He añadido %lld sesiones al calendario. Puedes deshacerlo abajo."
           }
         }
       }
@@ -541,6 +581,16 @@
         }
       }
     },
+    "Change answers and plan again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar respuestas y volver a planificar"
+          }
+        }
+      }
+    },
     "Check": {
       "localizations": {
         "es": {
@@ -761,6 +811,16 @@
         }
       }
     },
+    "Do a past exam, timed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz un examen de otro año, cronometrado"
+          }
+        }
+      }
+    },
     "Do it and send it": {
       "localizations": {
         "es": {
@@ -777,6 +837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Da ese paso"
+          }
+        }
+      }
+    },
+    "Do you have past exams?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes exámenes de otros años?"
           }
         }
       }
@@ -817,6 +887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escribe un borrador de la primera parte"
+          }
+        }
+      }
+    },
+    "Draw a mind map of all the topics": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuja un mapa mental de todos los temas"
           }
         }
       }
@@ -941,6 +1021,16 @@
         }
       }
     },
+    "Essay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensayo"
+          }
+        }
+      }
+    },
     "Essay on social capital, 2,000 words, due the 18th…": {
       "localizations": {
         "es": {
@@ -957,6 +1047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Evento"
+          }
+        }
+      }
+    },
+    "Explaining out loud": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explicarlo en voz alta"
           }
         }
       }
@@ -1011,12 +1111,32 @@
         }
       }
     },
+    "Fit sessions around my calendar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encajar las sesiones en mi calendario"
+          }
+        }
+      }
+    },
     "Five more minutes…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cinco minutitos más…"
+          }
+        }
+      }
+    },
+    "Flashcards": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjetas"
           }
         }
       }
@@ -1097,6 +1217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Olvidarlo todo?"
+          }
+        }
+      }
+    },
+    "From %lld Focus sessions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %lld sesiones de concentración"
           }
         }
       }
@@ -1231,6 +1361,16 @@
         }
       }
     },
+    "Go over the questions you got wrong": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasa las preguntas que fallaste"
+          }
+        }
+      }
+    },
     "Got it. I’ll read it next time you open Oriel.": {
       "localizations": {
         "es": {
@@ -1301,6 +1441,26 @@
         }
       }
     },
+    "How do you like to study?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo te gusta estudiar?"
+          }
+        }
+      }
+    },
+    "How much time a day?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuánto tiempo al día?"
+          }
+        }
+      }
+    },
     "I couldn’t answer that. Try asking it another way.": {
       "localizations": {
         "es": {
@@ -1327,6 +1487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo he guardado como nota. Lo encontrarás en Buscar."
+          }
+        }
+      }
+    },
+    "I look at when you’re busy and plan around it. Nothing is added until you say so.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miro cuándo estás ocupado y planifico alrededor. No se añade nada hasta que lo digas."
           }
         }
       }
@@ -1471,6 +1641,16 @@
         }
       }
     },
+    "Let’s plan %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifiquemos %@."
+          }
+        }
+      }
+    },
     "Lifetime unlocked. Thank you.": {
       "localizations": {
         "es": {
@@ -1527,6 +1707,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hacer un plan"
+          }
+        }
+      }
+    },
+    "Make flashcards: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer tarjetas: %@"
+          }
+        }
+      }
+    },
+    "Make my plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer mi plan"
           }
         }
       }
@@ -1591,6 +1791,16 @@
         }
       }
     },
+    "Mind maps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapas mentales"
+          }
+        }
+      }
+    },
     "Mm? Still here. Sleep well.": {
       "localizations": {
         "es": {
@@ -1607,6 +1817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mañana"
+          }
+        }
+      }
+    },
+    "Multiple choice": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo test"
           }
         }
       }
@@ -1647,6 +1867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noche"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
           }
         }
       }
@@ -1697,6 +1927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Not sure": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lo sé"
           }
         }
       }
@@ -1891,6 +2131,26 @@
         }
       }
     },
+    "Or add the syllabus, your notes or slides. I read them on this iPhone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O añade el temario, tus apuntes o diapositivas. Los leo en este iPhone."
+          }
+        }
+      }
+    },
+    "Oral": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oral"
+          }
+        }
+      }
+    },
     "Oriel can’t add to Calendar. You can allow it in Settings.": {
       "localizations": {
         "es": {
@@ -1971,6 +2231,16 @@
         }
       }
     },
+    "Past exams read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exámenes leídos"
+          }
+        }
+      }
+    },
     "Pause": {
       "localizations": {
         "es": {
@@ -2031,12 +2301,42 @@
         }
       }
     },
+    "Photo %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto %lld"
+          }
+        }
+      }
+    },
+    "Pick any. I’ll also learn from the steps you finish and the ones you put off.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige los que quieras. También aprenderé de los pasos que terminas y de los que dejas para luego."
+          }
+        }
+      }
+    },
     "Plan": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Plan"
+          }
+        }
+      }
+    },
+    "Planned for %@. %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificado para el %@. %@"
           }
         }
       }
@@ -2057,6 +2357,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Practical": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Práctico"
+          }
+        }
+      }
+    },
+    "Practice questions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntas de práctica"
           }
         }
       }
@@ -2101,6 +2421,26 @@
         }
       }
     },
+    "Put off %lld times, done %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pospuesto %lld veces, hecho %lld"
+          }
+        }
+      }
+    },
+    "Put these sessions in my calendar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poner estas sesiones en mi calendario"
+          }
+        }
+      }
+    },
     "Read it once and fix": {
       "localizations": {
         "es": {
@@ -2117,6 +2457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se lee en este iPhone, nunca se sube"
+          }
+        }
+      }
+    },
+    "Reading %lld…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo %lld…"
           }
         }
       }
@@ -2161,6 +2511,16 @@
         }
       }
     },
+    "Remove all": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar todo"
+          }
+        }
+      }
+    },
     "Remove date": {
       "localizations": {
         "es": {
@@ -2187,6 +2547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relee el enunciado y marca lo que se pide"
+          }
+        }
+      }
+    },
+    "Rereading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Releer"
           }
         }
       }
@@ -2307,6 +2677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escanear"
+          }
+        }
+      }
+    },
+    "Scanned page %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página escaneada %lld"
           }
         }
       }
@@ -2461,12 +2841,52 @@
         }
       }
     },
+    "Study %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudiar %@"
+          }
+        }
+      }
+    },
+    "Study: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudiar: %@"
+          }
+        }
+      }
+    },
+    "Summaries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resúmenes"
+          }
+        }
+      }
+    },
     "Synced with your iCloud account": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Sincronizado con tu cuenta de iCloud"
+          }
+        }
+      }
+    },
+    "Takes a few seconds. Everything stays on this iPhone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarda unos segundos. Todo se queda en este iPhone."
           }
         }
       }
@@ -2711,6 +3131,16 @@
         }
       }
     },
+    "Topics or chapters, e.g. kinship, rituals, fieldwork": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temas o capítulos, p. ej. parentesco, rituales, trabajo de campo"
+          }
+        }
+      }
+    },
     "Turn on in Settings": {
       "localizations": {
         "es": {
@@ -2827,6 +3257,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué facturas tengo?"
+          }
+        }
+      }
+    },
+    "What does it cover?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué entra?"
+          }
+        }
+      }
+    },
+    "What does it involve?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué incluye?"
+          }
+        }
+      }
+    },
+    "What kind of exam?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué tipo de examen es?"
           }
         }
       }
@@ -2971,12 +3431,32 @@
         }
       }
     },
+    "Write a one-page summary of each topic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un resumen de una página de cada tema"
+          }
+        }
+      }
+    },
     "Write a rough outline": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Escribe un esquema rápido"
+          }
+        }
+      }
+    },
+    "Write and answer ten practice questions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe y responde diez preguntas de práctica"
           }
         }
       }
@@ -2997,6 +3477,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escríbelo"
+          }
+        }
+      }
+    },
+    "Written answers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntas de desarrollo"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí"
           }
         }
       }
@@ -3027,6 +3527,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puedes cambiar cómo pienso más tarde, en Memoria y cerebros."
+          }
+        }
+      }
+    },
+    "You chose this when making a plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo elegiste al hacer un plan"
+          }
+        }
+      }
+    },
+    "You like to study with %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te gusta estudiar con %@."
+          }
+        }
+      }
+    },
+    "You often put off practice steps. Keep them short.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueles dejar para luego los pasos de práctica. Mejor cortos."
+          }
+        }
+      }
+    },
+    "You often put off review steps. Keep them short.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueles dejar para luego los pasos de repaso. Mejor cortos."
           }
         }
       }
@@ -3091,6 +3631,36 @@
         }
       }
     },
+    "You usually study in the afternoon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente estudias por la tarde."
+          }
+        }
+      }
+    },
+    "You usually study in the evening.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente estudias por la noche."
+          }
+        }
+      }
+    },
+    "You usually study in the morning.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalmente estudias por la mañana."
+          }
+        }
+      }
+    },
     "Your companion": {
       "localizations": {
         "es": {
@@ -3131,6 +3701,16 @@
         }
       }
     },
+    "Your focus sessions usually last about %lld minutes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus sesiones de concentración suelen durar unos %lld minutos."
+          }
+        }
+      }
+    },
     "Your next step": {
       "localizations": {
         "es": {
@@ -3161,12 +3741,72 @@
         }
       }
     },
+    "explaining out loud": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "explicarlo en voz alta"
+          }
+        }
+      }
+    },
+    "flashcards": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tarjetas"
+          }
+        }
+      }
+    },
     "iCloud is off. Everything stays on this iPhone.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "iCloud está desactivado. Todo se queda en este iPhone."
+          }
+        }
+      }
+    },
+    "mind maps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mapas mentales"
+          }
+        }
+      }
+    },
+    "practice questions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preguntas de práctica"
+          }
+        }
+      }
+    },
+    "rereading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "releer"
+          }
+        }
+      }
+    },
+    "summaries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "resúmenes"
           }
         }
       }

@@ -201,7 +201,7 @@ struct GiveView: View {
 }
 
 /// Outlined square capture button (Photo, Scan, File).
-private struct CaptureLabel: View {
+struct CaptureLabel: View {
     let title: LocalizedStringKey
     let systemImage: String
 
@@ -217,7 +217,7 @@ private struct CaptureLabel: View {
 }
 
 /// VisionKit document camera.
-private struct DocumentScanner: UIViewControllerRepresentable {
+struct DocumentScanner: UIViewControllerRepresentable {
     let onFinish: ([UIImage]) -> Void
     @Environment(\.dismiss) private var dismiss
 

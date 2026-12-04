@@ -110,6 +110,8 @@ public final class Intention {
     public var suggestionsJSON: Data?
     /// Field names the model was unsure about; shown with a "Check" tag.
     public var unsureFieldsJSON: Data?
+    /// Answers from plan setup (exam format, topics, material text, time per day…), as JSON.
+    public var briefJSON: Data?
 
     public var givenItem: GivenItem?
 
@@ -155,6 +157,14 @@ public final class Step {
     public var order: Int = 0
     public var doneAt: Date?
     public var skippedUntil: Date?
+    /// When the plan put this step (a day and a start time inside a free slot).
+    public var scheduledFor: Date?
+    /// "learn", "review" or "practice": keeps practice near the exam.
+    public var phaseRaw: String = ""
+    /// Minutes actually spent in Focus on this step; teaches typical session length.
+    public var focusedMinutes: Int = 0
+    /// Times "Not now" was tapped; teaches which kinds of step get put off.
+    public var skipCount: Int = 0
     public var intention: Intention?
 
     public init(title: String, minutes: Int, order: Int) {

@@ -13,7 +13,7 @@ final class FakeWriter: CalendarWriter, @unchecked Sendable {
     var removed: [String] = []
 
     func requestAccess(for kind: ActionKind) async throws -> Bool { allow }
-    func addEvent(title: String, start: Date, allDay: Bool, notes: String?) async throws -> String {
+    func addEvent(title: String, start: Date, allDay: Bool, notes: String?, minutes: Int) async throws -> String {
         let id = "e\(events.count)"; events[id] = title; return id
     }
     func addReminder(title: String, due: Date?, notes: String?) async throws -> String {
@@ -24,7 +24,7 @@ final class FakeWriter: CalendarWriter, @unchecked Sendable {
 
 /// Fails, so PlanService falls back to the template plan.
 struct FailingPlanner: Planner {
-    func plan(title: String, kind: IntentionKind, due: Date?, details: [String: String], today: Date) async throws -> [PlannedStep] {
+    func plan(_ request: PlanRequest) async throws -> [PlannedStep] {
         throw ReadingFailure.unavailable
     }
 }
