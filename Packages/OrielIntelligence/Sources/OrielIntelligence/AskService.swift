@@ -121,7 +121,9 @@ struct SearchThingsTool: Tool {
 
     @MainActor
     static func search(container: ModelContainer, arguments: Arguments, now: Date) -> [String] {
-        let context = ModelContext(container)
+        // The main context, not a new one: a new context can't see changes that haven't been
+        // saved yet, so something given a moment ago was missing from answers (found by tests).
+        let context = container.mainContext
         let all = (try? context.fetch(FetchDescriptor<Intention>(predicate: #Predicate { !$0.archived }))) ?? []
         let raw = arguments.query.lowercased()
             .components(separatedBy: CharacterSet.alphanumerics.inverted.subtracting(CharacterSet(charactersIn: "'’")))
